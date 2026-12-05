@@ -40,13 +40,18 @@
 
                     <!-- Barra de pesquisa -->
                     <div id="form" class="col-12 col-md-5 col-lg-6">
-                        <form class="search w-100" action="#" method="get">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="11" cy="11" r="7"></circle>
-                                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                            </svg>
-                            <input type="text" placeholder="Pesquise na Wiki" aria-label="Pesquise na Wiki">
-                        </form>
+                        <div class="search w-100" role="search" aria-label="Pesquisar nos arquivos">
+                            <input type="search" id="searchInput" placeholder="Pesquisar..." autocomplete="off">
+                            <button type="button" id="searchSubmitBtn" aria-label="Buscar">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Painel de resultados da pesquisa -->
+                        <div id="searchResults" class="search-results d-none" role="region" aria-label="Resultados da pesquisa"></div>
                     </div>
 
                     <!-- Botão de login -->
@@ -106,63 +111,15 @@
                             <div class="ornamental-rule ornamental-rule--compact">
                                 <span></span><i>◆</i><span></span>
                             </div>
+
+                            <!-- Botão exclusivo de administradores -->
+                            <button type="button" id="newArticleBtn" class="article-admin-btn d-none mt-2">
+                                <span>✦</span> Novo Artigo
+                            </button>
                         </div>
 
-                        <div id="destaque" class="row g-4">
-                            <!-- Card destaque 1 -->
-                            <div class="col-12 col-lg-7">
-                                <article id="destaque-receptaculo" class="feature-card h-100">
-                                    <div class="feature-card__shade"></div>
-                                    <div class="feature-card__content">
-                                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                                            <small>Destaque I</small>
-                                            <button
-                                                type="button"
-                                                class="fav-toggle-btn"
-                                                data-fav-id="receptaculo-vazio"
-                                                data-fav-title="O Receptáculo Vazio"
-                                                data-fav-category="Personagens"
-                                                data-fav-summary="Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest."
-                                                data-fav-tab="principal"
-                                                data-fav-target="#destaque-receptaculo"
-                                            >
-                                                <span>♡</span> Favoritar
-                                            </button>
-                                        </div>
-                                        <h3>O Receptáculo Vazio</h3>
-                                        <p>Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.</p>
-                                        <button type="button">Ler artigo <span>→</span></button>
-                                    </div>
-                                </article>
-                            </div>
-
-                            <!-- Card destaque 2 -->
-                            <div class="col-12 col-lg-5">
-                                <article id="destaque-infeccao" class="feature-card feature-card--lore h-100">
-                                    <span class="feature-card__number" aria-hidden="true">II</span>
-                                    <div class="feature-card__content">
-                                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                                            <small>Destaque II</small>
-                                            <button
-                                                type="button"
-                                                class="fav-toggle-btn"
-                                                data-fav-id="a-infeccao"
-                                                data-fav-title="A Infecção"
-                                                data-fav-category="História"
-                                                data-fav-summary="Os registros da luz esquecida que consumiu as mentes dos insetos do reino."
-                                                data-fav-tab="principal"
-                                                data-fav-target="#destaque-infeccao"
-                                            >
-                                                <span>♡</span> Favoritar
-                                            </button>
-                                        </div>
-                                        <h3>A Infecção</h3>
-                                        <p>Os registros da luz esquecida que consumiu as mentes dos insetos do reino.</p>
-                                        <button type="button">Ler artigo <span>→</span></button>
-                                    </div>
-                                </article>
-                            </div>
-                        </div>
+                        <!-- Grade preenchida dinamicamente pelo script.js -->
+                        <div id="destaque" class="row g-4"></div>
                     </section>
 
                     <!-- Categorias -->
@@ -457,6 +414,87 @@
                 </form>
 
                 <p id="loginFeedback">Apenas portadores autorizados podem editar registros.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de leitura completa do artigo (público) -->
+    <div class="modal fade" id="articleReadModal" tabindex="-1" aria-labelledby="articleReadTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content article-modal">
+                <button type="button" class="btn-close btn-close-white modal-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+
+                <div class="modal-crest" aria-hidden="true">❖</div>
+                <small id="articleReadBadge">Destaque • Categoria</small>
+                <h2 id="articleReadTitle">Título do Artigo</h2>
+
+                <div class="ornamental-rule">
+                    <span></span><i>◆</i><span></span>
+                </div>
+
+                <div id="articleReadBody" class="article-modal__body"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de criação / edição de artigo (exclusivo para ADMs) -->
+    <div class="modal fade" id="articleEditorModal" tabindex="-1" aria-labelledby="articleEditorHeading" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content login-modal article-editor-modal">
+                <button type="button" class="btn-close btn-close-white modal-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+
+                <div class="modal-crest" aria-hidden="true">❖</div>
+                <small>Curadoria dos Arquivos</small>
+                <h2 id="articleEditorHeading">Novo Artigo</h2>
+
+                <div class="ornamental-rule">
+                    <span></span><i>◆</i><span></span>
+                </div>
+
+                <form id="articleEditorForm">
+                    <input type="hidden" id="articleEditId" value="">
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label>
+                                Rótulo do Destaque
+                                <input type="text" id="articleTagInput" placeholder="Ex: Destaque III" required>
+                            </label>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label>
+                                Categoria
+                                <input type="text" id="articleCategoryInput" placeholder="Ex: História, Personagens" required>
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <label>
+                                Título do Artigo
+                                <input type="text" id="articleTitleInput" placeholder="Ex: O Abismo Silencioso" required>
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <label>
+                                Resumo (exibido no card)
+                                <textarea id="articleSummaryInput" rows="2" placeholder="Breve descrição para o card de destaque..." required></textarea>
+                            </label>
+                        </div>
+
+                        <div class="col-12">
+                            <label>
+                                Conteúdo Completo do Artigo
+                                <textarea id="articleContentInput" rows="5" placeholder="Texto completo exibido ao clicar em Ler artigo..." required></textarea>
+                            </label>
+                        </div>
+                    </div>
+
+                    <p id="articleEditorFeedback" class="article-editor__feedback"></p>
+
+                    <button type="submit" id="articleEditorSubmitBtn">Salvar Registro</button>
+                </form>
             </div>
         </div>
     </div>
