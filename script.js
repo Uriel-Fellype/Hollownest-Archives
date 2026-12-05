@@ -1,114 +1,116 @@
 // Aguarda o carregamento completo do DOM
 document.addEventListener("DOMContentLoaded", () => {
-    const loginForm = document.getElementById("loginForm");
-    const loginFeedback = document.getElementById("loginFeedback");
-    const loginBtn = document.querySelector(".login-btn");
-    const modalElement = document.getElementById("loginModal");
-
+    // ==================== Chaves e configuração de usuários / ADM ====================
     const STORAGE_CONTAS = "hallownest_contas";
     const STORAGE_USUARIO_ATIVO = "hallownest_user";
+    const STORAGE_USUARIO_IDENT = "hallownest_user_ident";
+    const STORAGE_FAVORITOS = "hallownest_favoritos";
+    const STORAGE_DESTINO_PENDENTE = "hallownest_destino_pendente";
+    const STORAGE_FEEDBACKS = "hallownest_feedbacks";
+    const STORAGE_DISCUSSOES = "hallownest_discussoes";
+    const STORAGE_ARTIGOS = "hallownest_artigos_destaque";
 
-    function obterContas() {
-        const dados = localStorage.getItem(STORAGE_CONTAS);
-        return dados ? JSON.parse(dados) : {};
-    }
+    const ADMINS_AUTORIZADOS = ["admin", "adm", "admin@hallownest.org", "adm@hallownest.org"];
 
-    function salvarContas(contas) {
-        localStorage.setItem(STORAGE_CONTAS, JSON.stringify(contas));
-    }
-
-    function atualizarEstadoBotao() {
-        const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
-        if (!loginBtn) return;
-
-        if (usuarioAtivo) {
-            loginBtn.innerHTML = `<span>✦</span> ${usuarioAtivo} (Sair)`;
-            loginBtn.removeAttribute("data-bs-toggle");
-            loginBtn.removeAttribute("data-bs-target");
-        } else {
-            loginBtn.innerHTML = `<span>✦</span> Login`;
-            loginBtn.setAttribute("data-bs-toggle", "modal");
-            loginBtn.setAttribute("data-bs-target", "#loginModal");
+    const ARTIGOS_INICIAIS = [
+        {
+            id: "receptaculo-vazio",
+            rotulo: "Destaque I",
+            categoria: "Personagens",
+            titulo: "O Receptáculo Vazio",
+            resumo: "Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.",
+            conteudo: "Nascido nas profundezas escuras do Abismo a partir do Vazio moldado pela vontade do Rei Pálido, o Cavaleiro retorna a Hallownest sem voz e sem memória.\n\nAo atravessar ruínas silenciadas e enfrentar antigos guardiões, o pequeno andarilho reúne Alma e relíquias esquecidas para confrontar a origem da Infecção que assola o reino."
+        },
+        {
+            id: "a-infeccao",
+            rotulo: "Destaque II",
+            categoria: "História",
+            titulo: "A Infecção",
+            resumo: "Os registros da luz esquecida que consumiu as mentes dos insetos do reino.",
+            conteudo: "Antes da chegada do Rei Pálido, a Tribo das Mariposas venerava a Radiância, uma entidade primordial ligada ao reino dos sonhos.\n\nEsquecida pelos habitantes de Hallownest, sua luz retornou em forma de uma névoa alaranjada que invade os sonhos dos insetos, roubando-lhes a razão e transformando-os em cascas hostis."
         }
+    ];
+
+    const CATALOGO_PESQUISA = [
+        // Destaques e categorias na página principal
+        { titulo: "O Receptáculo Vazio", categoria: "Destaque", resumo: "Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.", aba: "principal", alvo: "#destaque-receptaculo-vazio" },
+        { titulo: "A Infecção", categoria: "Destaque", resumo: "Os registros da luz esquecida que consumiu as mentes dos insetos do reino.", aba: "principal", alvo: "#destaque-a-infeccao" },
+        { titulo: "Bestiário", categoria: "Categoria", resumo: "Criaturas, guardiões e perigos das ruínas.", pagina: "categoria/bestiario.html" },
+        { titulo: "O Cavaleiro", categoria: "Categoria", resumo: "Habilidades, relíquias e ficha do protagonista.", pagina: "categoria/cavaleiro.html" },
+        { titulo: "História", categoria: "Categoria", resumo: "Eras de Hallownest, Rei Pálido e Radiância.", pagina: "categoria/historia.html" },
+        { titulo: "Amuletos", categoria: "Categoria", resumo: "Relíquias equipáveis e custos de encaixe.", pagina: "categoria/amuletos.html" },
+        { titulo: "Mapa", categoria: "Categoria", resumo: "Regiões subterrâneas e cartografia do reino.", pagina: "categoria/mapa.html" },
+        { titulo: "Personagens", categoria: "Categoria", resumo: "Figuras marcantes que percorrem Hallownest.", pagina: "categoria/personagens.html" },
+
+        // Bestiário
+        { titulo: "Aspid Primitivo", categoria: "Bestiário", resumo: "Criatura voadora que cospe projéteis em trio.", pagina: "categoria/bestiario.html", alvo: "#criatura-aspid" },
+        { titulo: "Folly", categoria: "Bestiário", resumo: "Forma corrompida que avança rapidamente em grupos.", pagina: "categoria/bestiario.html", alvo: "#criatura-folly" },
+        { titulo: "Rastejador de Cristal", categoria: "Bestiário", resumo: "Habitante das minas que dispara fragmentos cristalinos.", pagina: "categoria/bestiario.html", alvo: "#criatura-cristal" },
+        { titulo: "Mosca de Musgo", categoria: "Bestiário", resumo: "Inseto ágil das áreas verdes cobertas por musgo.", pagina: "categoria/bestiario.html", alvo: "#criatura-mosca" },
+
+        // Personagens
+        { titulo: "Hornet", categoria: "Personagens", resumo: "Protetora das ruínas empunhando seu aguilhão e seda.", pagina: "categoria/personagens.html", alvo: "#personagem-hornet" },
+        { titulo: "Quirrel", categoria: "Personagens", resumo: "Explorador curioso em busca de respostas sobre o reino.", pagina: "categoria/personagens.html", alvo: "#personagem-quirrel" },
+        { titulo: "Cloth", categoria: "Personagens", resumo: "Viajante corajosa armada com uma grande clava.", pagina: "categoria/personagens.html", alvo: "#personagem-cloth" },
+
+        // História
+        { titulo: "A Era das Tribos Antigas", categoria: "História", resumo: "Mariposas, louva-a-deus e as primeiras civilizações.", pagina: "categoria/historia.html", alvo: "#era-antiga" },
+        { titulo: "A Chegada do Rei Pálido", categoria: "História", resumo: "A fundação de Hallownest e a Cidade das Lágrimas.", pagina: "categoria/historia.html", alvo: "#era-rei-palido" },
+        { titulo: "O Retorno da Radiância", categoria: "História", resumo: "A disseminação da Infecção pelos sonhos.", pagina: "categoria/historia.html", alvo: "#era-infeccao" },
+
+        // Amuletos
+        { titulo: "Bússola Caprichosa", categoria: "Amuletos", resumo: "Exibe a posição atual no mapa (1 encaixe).", pagina: "categoria/amuletos.html", alvo: "#amuleto-bussola" },
+        { titulo: "Pedra do Xamã", categoria: "Amuletos", resumo: "Aumenta o poder e o tamanho dos feitiços (3 encaixes).", pagina: "categoria/amuletos.html", alvo: "#amuleto-xama" },
+        { titulo: "Corte Rápido", categoria: "Amuletos", resumo: "Acelera a velocidade dos golpes com o Ferrão (3 encaixes).", pagina: "categoria/amuletos.html", alvo: "#amuleto-corte-rapido" },
+        { titulo: "Marca do Orgulho", categoria: "Amuletos", resumo: "Aumenta o alcance do Ferrão (3 encaixes).", pagina: "categoria/amuletos.html", alvo: "#amuleto-orgulho" },
+
+        // Mapa
+        { titulo: "Dirtmouth", categoria: "Mapa", resumo: "Vila na superfície na entrada de Hallownest.", pagina: "categoria/mapa.html", alvo: "#regiao-dirtmouth" },
+        { titulo: "Caminho Verde", categoria: "Mapa", resumo: "Floresta densa e úmida a oeste do reino.", pagina: "categoria/mapa.html", alvo: "#regiao-caminho-verde" },
+        { titulo: "Cidade das Lágrimas", categoria: "Mapa", resumo: "Capital chuvosa no coração do reino.", pagina: "categoria/mapa.html", alvo: "#regiao-cidade-lagrimas" },
+        { titulo: "Pico de Cristal", categoria: "Mapa", resumo: "Minas cristalinas a nordeste da Encruzilhada.", pagina: "categoria/mapa.html", alvo: "#regiao-pico-cristal" }
+    ];
+
+    function obterUsuarioLogado() {
+        return localStorage.getItem(STORAGE_USUARIO_ATIVO);
     }
 
-    atualizarEstadoBotao();
+    function usuarioEhAdmin() {
+        const nome = (localStorage.getItem(STORAGE_USUARIO_ATIVO) || "").toLowerCase();
+        const ident = (localStorage.getItem(STORAGE_USUARIO_IDENT) || "").toLowerCase();
+        if (!nome && !ident) return false;
 
-    if (loginBtn) {
-        loginBtn.addEventListener("click", (event) => {
-            const usuarioAtivo = localStorage.getItem(STORAGE_USUARIO_ATIVO);
-            if (usuarioAtivo) {
-                event.preventDefault();
-                localStorage.removeItem(STORAGE_USUARIO_ATIVO);
-                atualizarEstadoBotao();
-                if (loginFeedback) {
-                    loginFeedback.textContent = "Você saiu da conta.";
-                }
-            }
+        if (ADMINS_AUTORIZADOS.includes(nome) || ADMINS_AUTORIZADOS.includes(ident)) {
+            return true;
+        }
+        return nome.startsWith("adm") || ident.startsWith("adm");
+    }
+
+    // ==================== Navegação entre abas ====================
+    const tabLinks = document.querySelectorAll(".sub_nav a[data-tab]");
+    const tabPanels = document.querySelectorAll("[data-tab-panel]");
+
+    function ativarAba(nomeAba) {
+        tabLinks.forEach((link) => {
+            link.classList.toggle("active", link.dataset.tab === nomeAba);
+        });
+
+        tabPanels.forEach((panel) => {
+            panel.classList.toggle("d-none", panel.dataset.tabPanel !== nomeAba);
         });
     }
 
-    if (loginForm) {
-        loginForm.addEventListener("submit", (event) => {
+    tabLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
             event.preventDefault();
-
-            const entradaUsuario = document.getElementById("loginUser").value.trim();
-            const senha = document.getElementById("loginPassword").value;
-
-            if (!entradaUsuario || !senha) {
-                if (loginFeedback) {
-                    loginFeedback.textContent = "Preencha usuário/e-mail e senha para continuar.";
-                }
-                return;
+            const aba = link.dataset.tab;
+            if (aba) {
+                ativarAba(aba);
             }
-
-            const identificador = entradaUsuario.toLowerCase();
-            const nomeExibicao = entradaUsuario.includes("@")
-                ? entradaUsuario.split("@")[0]
-                : entradaUsuario;
-
-            const contas = obterContas();
-
-            if (Object.prototype.hasOwnProperty.call(contas, identificador)) {
-                if (contas[identificador].senha !== senha) {
-                    if (loginFeedback) {
-                        loginFeedback.textContent = "Senha incorreta para esta conta.";
-                    }
-                    return;
-                }
-
-                localStorage.setItem(STORAGE_USUARIO_ATIVO, contas[identificador].nomeExibicao);
-                atualizarEstadoBotao();
-
-                if (loginFeedback) {
-                    loginFeedback.textContent = `Bem-vindo de volta, ${contas[identificador].nomeExibicao}.`;
-                }
-            } else {
-                contas[identificador] = {
-                    nomeExibicao: nomeExibicao,
-                    senha: senha,
-                    criadoEm: new Date().toISOString()
-                };
-                salvarContas(contas);
-                localStorage.setItem(STORAGE_USUARIO_ATIVO, nomeExibicao);
-                atualizarEstadoBotao();
-
-                if (loginFeedback) {
-                    loginFeedback.textContent = `Conta criada para ${nomeExibicao}. Bem-vindo ao acervo!`;
-                }
-            }
-
-            setTimeout(() => {
-                const modalInstance = bootstrap.Modal.getInstance(modalElement);
-                if (modalInstance) {
-                    modalInstance.hide();
-                }
-                loginForm.reset();
-            }, 900);
         });
-    }
+    });
 
-    // Rotas das páginas de categoria na pasta /categoria/
+    // ==================== Rotas de categorias ====================
     const rotasCategorias = {
         cavaleiro: "./categoria/cavaleiro.html",
         historia: "./categoria/historia.html",
@@ -128,9 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ==================== Sistema de favoritos (multi-página) ====================
-    const STORAGE_FAVORITOS = "hallownest_favoritos";
-    const STORAGE_DESTINO_PENDENTE = "hallownest_destino_pendente";
-
     const favoritesGridEl = document.getElementById("favoritesGrid");
     const favoritesCountEl = document.getElementById("favoritesCount");
     const favToggleButtons = document.querySelectorAll(".fav-toggle-btn");
@@ -183,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function focalizarElementoAlvo(seletor, aba) {
-        if (aba && typeof ativarAba === "function" && document.querySelector(`[data-tab-panel="${aba}"]`)) {
+        if (aba && document.querySelector(`[data-tab-panel="${aba}"]`)) {
             ativarAba(aba);
         }
 
@@ -209,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 focalizarElementoAlvo(destino.alvo, destino.aba);
             }, 120);
         } catch {
-            // Ignora caso o registro esteja inválido
+            // Ignora registro inválido
         }
     }
 
@@ -291,6 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (btnRemover) {
                 btnRemover.addEventListener("click", () => {
                     alternarFavorito({ id: item.id });
+                    atualizarInterfaceArtigos();
                 });
             }
 
@@ -341,13 +341,558 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    atualizarBotoesFavorito();
-    renderizarFavoritos();
-    verificarNavegacaoPendente();
+    // ==================== Artigos em Destaque (Leitura + Curadoria ADM) ====================
+    const destaqueGridEl = document.getElementById("destaque");
+    const newArticleBtn = document.getElementById("newArticleBtn");
+    const articleReadModalEl = document.getElementById("articleReadModal");
+    const articleEditorModalEl = document.getElementById("articleEditorModal");
+    const articleEditorForm = document.getElementById("articleEditorForm");
+    const articleEditorFeedback = document.getElementById("articleEditorFeedback");
+
+    function obterArtigosDestaque() {
+        const salvo = localStorage.getItem(STORAGE_ARTIGOS);
+        if (salvo) {
+            try {
+                const parsed = JSON.parse(salvo);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            } catch {
+                // Restaura padrão caso o JSON esteja inválido
+            }
+        }
+        localStorage.setItem(STORAGE_ARTIGOS, JSON.stringify(ARTIGOS_INICIAIS));
+        return [...ARTIGOS_INICIAIS];
+    }
+
+    function salvarArtigosDestaque(lista) {
+        localStorage.setItem(STORAGE_ARTIGOS, JSON.stringify(lista));
+    }
+
+    function abrirModalLeituraArtigo(artigo) {
+        if (!articleReadModalEl || typeof bootstrap === "undefined") return;
+
+        document.getElementById("articleReadBadge").textContent = `${artigo.rotulo} • ${artigo.categoria}`;
+        document.getElementById("articleReadTitle").textContent = artigo.titulo;
+
+        const bodyEl = document.getElementById("articleReadBody");
+        bodyEl.innerHTML = "";
+        artigo.conteudo.split(/\n+/).forEach((paragrafo) => {
+            const p = document.createElement("p");
+            p.textContent = paragrafo;
+            bodyEl.appendChild(p);
+        });
+
+        bootstrap.Modal.getOrCreateInstance(articleReadModalEl).show();
+    }
+
+    function abrirModalEditorArtigo(artigo = null) {
+        if (!usuarioEhAdmin() || !articleEditorModalEl || typeof bootstrap === "undefined") return;
+
+        if (articleEditorFeedback) {
+            articleEditorFeedback.textContent = "";
+        }
+
+        const headingEl = document.getElementById("articleEditorHeading");
+        const submitBtn = document.getElementById("articleEditorSubmitBtn");
+        const idInput = document.getElementById("articleEditId");
+        const tagInput = document.getElementById("articleTagInput");
+        const catInput = document.getElementById("articleCategoryInput");
+        const titleInput = document.getElementById("articleTitleInput");
+        const summaryInput = document.getElementById("articleSummaryInput");
+        const contentInput = document.getElementById("articleContentInput");
+
+        if (artigo) {
+            headingEl.textContent = "Editar Artigo";
+            submitBtn.textContent = "Salvar Alterações";
+            idInput.value = artigo.id;
+            tagInput.value = artigo.rotulo;
+            catInput.value = artigo.categoria;
+            titleInput.value = artigo.titulo;
+            summaryInput.value = artigo.resumo;
+            contentInput.value = artigo.conteudo;
+        } else {
+            const totalAtual = obterArtigosDestaque().length + 1;
+            headingEl.textContent = "Novo Artigo";
+            submitBtn.textContent = "Publicar Artigo";
+            idInput.value = "";
+            tagInput.value = `Destaque ${totalAtual}`;
+            catInput.value = "";
+            titleInput.value = "";
+            summaryInput.value = "";
+            contentInput.value = "";
+        }
+
+        bootstrap.Modal.getOrCreateInstance(articleEditorModalEl).show();
+    }
+
+    function excluirArtigoDestaque(artigoId) {
+        if (!usuarioEhAdmin()) return;
+        const lista = obterArtigosDestaque().filter((item) => item.id !== artigoId);
+        salvarArtigosDestaque(lista);
+        atualizarInterfaceArtigos();
+    }
+
+    function atualizarInterfaceArtigos() {
+        const isAdm = usuarioEhAdmin();
+
+        if (newArticleBtn) {
+            newArticleBtn.classList.toggle("d-none", !isAdm);
+        }
+
+        if (!destaqueGridEl) return;
+        const artigos = obterArtigosDestaque();
+        const favoritosIds = new Set(obterFavoritos().map((f) => f.id));
+
+        destaqueGridEl.innerHTML = "";
+
+        artigos.forEach((artigo, indice) => {
+            const col = document.createElement("div");
+            if (indice === 0) {
+                col.className = "col-12 col-lg-7";
+            } else if (indice === 1) {
+                col.className = "col-12 col-lg-5";
+            } else {
+                col.className = "col-12 col-md-6";
+            }
+
+            const isFav = favoritosIds.has(artigo.id);
+            const isLoreStyle = indice % 2 === 1;
+
+            col.innerHTML = `
+                <article id="destaque-${artigo.id}" class="feature-card${isLoreStyle ? " feature-card--lore" : ""} h-100">
+                    ${isLoreStyle ? `<span class="feature-card__number" aria-hidden="true">${indice + 1}</span>` : `<div class="feature-card__shade"></div>`}
+                    <div class="feature-card__content">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                            <small>${artigo.rotulo}</small>
+                            <button
+                                type="button"
+                                class="fav-toggle-btn${isFav ? " is-favorited" : ""}"
+                                data-fav-id="${artigo.id}"
+                            >
+                                <span>${isFav ? "♥" : "♡"}</span> ${isFav ? "Favoritado" : "Favoritar"}
+                            </button>
+                        </div>
+                        <h3>${artigo.titulo}</h3>
+                        <p>${artigo.resumo}</p>
+
+                        <div class="feature-card__actions">
+                            <button type="button" class="feature-read-btn">Ler artigo <span>→</span></button>
+                            ${
+                                isAdm
+                                    ? `<div class="feature-card__admin-tools">
+                                           <button type="button" class="article-card-tool-btn js-edit-article">Editar</button>
+                                           <button type="button" class="article-card-tool-btn article-card-tool-btn--danger js-delete-article">Excluir</button>
+                                       </div>`
+                                    : ""
+                            }
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            col.querySelector(".feature-read-btn").addEventListener("click", () => {
+                abrirModalLeituraArtigo(artigo);
+            });
+
+            col.querySelector(".fav-toggle-btn").addEventListener("click", () => {
+                alternarFavorito({
+                    id: artigo.id,
+                    titulo: artigo.titulo,
+                    categoria: artigo.categoria,
+                    resumo: artigo.resumo,
+                    pagina: "index.html",
+                    aba: "principal",
+                    alvo: `#destaque-${artigo.id}`
+                });
+                atualizarInterfaceArtigos();
+            });
+
+            if (isAdm) {
+                col.querySelector(".js-edit-article")?.addEventListener("click", () => {
+                    abrirModalEditorArtigo(artigo);
+                });
+                col.querySelector(".js-delete-article")?.addEventListener("click", () => {
+                    excluirArtigoDestaque(artigo.id);
+                });
+            }
+
+            destaqueGridEl.appendChild(col);
+        });
+    }
+
+    if (newArticleBtn) {
+        newArticleBtn.addEventListener("click", () => abrirModalEditorArtigo(null));
+    }
+
+    if (articleEditorForm) {
+        articleEditorForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            if (!usuarioEhAdmin()) {
+                if (articleEditorFeedback) {
+                    articleEditorFeedback.textContent = "Apenas administradores podem publicar ou editar artigos.";
+                }
+                return;
+            }
+
+            const editId = document.getElementById("articleEditId").value.trim();
+            const rotulo = document.getElementById("articleTagInput").value.trim();
+            const categoria = document.getElementById("articleCategoryInput").value.trim();
+            const titulo = document.getElementById("articleTitleInput").value.trim();
+            const resumo = document.getElementById("articleSummaryInput").value.trim();
+            const conteudo = document.getElementById("articleContentInput").value.trim();
+
+            if (!rotulo || !categoria || !titulo || !resumo || !conteudo) {
+                if (articleEditorFeedback) {
+                    articleEditorFeedback.textContent = "Preencha todos os campos do artigo.";
+                }
+                return;
+            }
+
+            const lista = obterArtigosDestaque();
+
+            if (editId) {
+                const idx = lista.findIndex((item) => item.id === editId);
+                if (idx >= 0) {
+                    lista[idx] = { ...lista[idx], rotulo, categoria, titulo, resumo, conteudo };
+                }
+            } else {
+                lista.push({
+                    id: `artigo-${Date.now()}`,
+                    rotulo,
+                    categoria,
+                    titulo,
+                    resumo,
+                    conteudo
+                });
+            }
+
+            salvarArtigosDestaque(lista);
+            atualizarInterfaceArtigos();
+
+            const modalInst = bootstrap.Modal.getInstance(articleEditorModalEl);
+            if (modalInst) {
+                modalInst.hide();
+            }
+            articleEditorForm.reset();
+        });
+    }
+
+    // ==================== Sistema de discussões e comentários ====================
+    const discussionsListEl = document.getElementById("discussionsList");
+    const newDiscussionForm = document.getElementById("newDiscussionForm");
+    const discussionAuthNotice = document.getElementById("discussionAuthNotice");
+    const threadBoxEl = document.getElementById("discussionThreadBox");
+    const closeThreadBtn = document.getElementById("closeThreadBtn");
+    const commentForm = document.getElementById("commentForm");
+    const commentAuthNotice = document.getElementById("commentAuthNotice");
+
+    let topicoSelecionadoId = null;
+
+    function atualizarAvisosAuth() {
+        const usuario = obterUsuarioLogado();
+
+        if (newDiscussionForm && discussionAuthNotice) {
+            const titleInput = document.getElementById("discussionTitle");
+            const bodyInput = document.getElementById("discussionBody");
+            const btnPublicar = newDiscussionForm.querySelector("button[type='submit']");
+
+            if (usuario) {
+                discussionAuthNotice.textContent = `Publicando como ${usuario}.`;
+                if (titleInput) titleInput.disabled = false;
+                if (bodyInput) bodyInput.disabled = false;
+                if (btnPublicar) btnPublicar.disabled = false;
+            } else {
+                discussionAuthNotice.textContent = "Você precisa estar logado para criar um post.";
+                if (titleInput) titleInput.disabled = true;
+                if (bodyInput) bodyInput.disabled = true;
+                if (btnPublicar) btnPublicar.disabled = true;
+            }
+        }
+
+        if (commentForm && commentAuthNotice) {
+            const inputTexto = document.getElementById("commentText");
+            const btnComentar = commentForm.querySelector("button[type='submit']");
+
+            if (usuario) {
+                commentAuthNotice.textContent = `Comentando como ${usuario}.`;
+                if (inputTexto) inputTexto.disabled = false;
+                if (btnComentar) btnComentar.disabled = false;
+            } else {
+                commentAuthNotice.textContent = "Você precisa estar logado para comentar.";
+                if (inputTexto) inputTexto.disabled = true;
+                if (btnComentar) btnComentar.disabled = true;
+            }
+        }
+    }
+
+    function obterTopicos() {
+        const salvo = localStorage.getItem(STORAGE_DISCUSSOES);
+        return salvo ? JSON.parse(salvo) : [];
+    }
+
+    function salvarTopicos(topicos) {
+        localStorage.setItem(STORAGE_DISCUSSOES, JSON.stringify(topicos));
+    }
+
+    function formatarRespostas(quantidade) {
+        return `${quantidade} ${quantidade === 1 ? "resposta" : "respostas"}`;
+    }
+
+    function renderizarTopicos() {
+        if (!discussionsListEl) return;
+        const topicos = obterTopicos();
+        discussionsListEl.innerHTML = "";
+
+        if (topicos.length === 0) {
+            discussionsListEl.innerHTML = `<p class="discussion-empty">Nenhuma discussão publicada ainda. Crie o primeiro tópico acima.</p>`;
+            return;
+        }
+
+        topicos.forEach((topico) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = `discussion-item${topico.id === topicoSelecionadoId ? " is-selected" : ""}`;
+            item.dataset.topicId = topico.id;
+
+            item.innerHTML = `
+                <span class="discussion-item__diamond" aria-hidden="true">◇</span>
+                <div class="discussion-item__main">
+                    <h3>${topico.titulo}</h3>
+                    <p>Iniciado por ${topico.autor}</p>
+                </div>
+                <span class="discussion-item__replies">${formatarRespostas(topico.comentarios.length)}</span>
+            `;
+
+            item.addEventListener("click", () => {
+                abrirTopico(topico.id);
+            });
+
+            discussionsListEl.appendChild(item);
+        });
+    }
+
+    function abrirTopico(topicId) {
+        const topicos = obterTopicos();
+        const topico = topicos.find((t) => t.id === topicId);
+        if (!topico || !threadBoxEl) return;
+
+        topicoSelecionadoId = topicId;
+        renderizarTopicos();
+
+        document.getElementById("threadMeta").textContent = `Iniciado por ${topico.autor}`;
+        document.getElementById("threadTitle").textContent = topico.titulo;
+        document.getElementById("threadBody").textContent = topico.mensagem;
+
+        const commentsListEl = document.getElementById("threadCommentsList");
+        commentsListEl.innerHTML = "";
+
+        if (topico.comentarios.length === 0) {
+            commentsListEl.innerHTML = `<p class="discussion-comment__text py-3">Ainda não há comentários neste tópico.</p>`;
+        } else {
+            topico.comentarios.forEach((comentario) => {
+                const div = document.createElement("div");
+                div.className = "discussion-comment";
+                div.innerHTML = `
+                    <div class="discussion-comment__author">${comentario.autor}</div>
+                    <p class="discussion-comment__text">${comentario.texto}</p>
+                `;
+                commentsListEl.appendChild(div);
+            });
+        }
+
+        atualizarAvisosAuth();
+        threadBoxEl.classList.remove("d-none");
+        threadBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    if (newDiscussionForm) {
+        newDiscussionForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const usuarioLogado = obterUsuarioLogado();
+            if (!usuarioLogado) {
+                atualizarAvisosAuth();
+                return;
+            }
+
+            const titleInput = document.getElementById("discussionTitle");
+            const bodyInput = document.getElementById("discussionBody");
+
+            const titulo = titleInput.value.trim();
+            const mensagem = bodyInput.value.trim();
+            if (!titulo || !mensagem) return;
+
+            const novoTopico = {
+                id: `topico-${Date.now()}`,
+                titulo,
+                autor: usuarioLogado,
+                mensagem,
+                comentarios: []
+            };
+
+            const topicos = obterTopicos();
+            topicos.unshift(novoTopico);
+            salvarTopicos(topicos);
+
+            newDiscussionForm.reset();
+            abrirTopico(novoTopico.id);
+        });
+    }
+
+    if (commentForm) {
+        commentForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (!topicoSelecionadoId) return;
+
+            const usuarioLogado = obterUsuarioLogado();
+            if (!usuarioLogado) {
+                atualizarAvisosAuth();
+                return;
+            }
+
+            const textInput = document.getElementById("commentText");
+            const texto = textInput.value.trim();
+            if (!texto) return;
+
+            const topicos = obterTopicos();
+            const topico = topicos.find((t) => t.id === topicoSelecionadoId);
+            if (!topico) return;
+
+            topico.comentarios.push({
+                autor: usuarioLogado,
+                texto
+            });
+
+            salvarTopicos(topicos);
+            textInput.value = "";
+            abrirTopico(topico.id);
+        });
+    }
+
+    if (closeThreadBtn && threadBoxEl) {
+        closeThreadBtn.addEventListener("click", () => {
+            topicoSelecionadoId = null;
+            threadBoxEl.classList.add("d-none");
+            renderizarTopicos();
+        });
+    }
+
+    // ==================== Sistema de login ====================
+    const loginForm = document.getElementById("loginForm");
+    const loginFeedback = document.getElementById("loginFeedback");
+    const loginBtn = document.querySelector(".login-btn");
+    const modalElement = document.getElementById("loginModal");
+
+    function obterContas() {
+        const dados = localStorage.getItem(STORAGE_CONTAS);
+        return dados ? JSON.parse(dados) : {};
+    }
+
+    function salvarContas(contas) {
+        localStorage.setItem(STORAGE_CONTAS, JSON.stringify(contas));
+    }
+
+    function atualizarEstadoBotao() {
+        const usuarioAtivo = obterUsuarioLogado();
+        if (!loginBtn) return;
+
+        if (usuarioAtivo) {
+            loginBtn.innerHTML = `<span>✦</span> ${usuarioAtivo} (Sair)`;
+            loginBtn.removeAttribute("data-bs-toggle");
+            loginBtn.removeAttribute("data-bs-target");
+        } else {
+            loginBtn.innerHTML = `<span>✦</span> Login`;
+            loginBtn.setAttribute("data-bs-toggle", "modal");
+            loginBtn.setAttribute("data-bs-target", "#loginModal");
+        }
+    }
+
+    if (loginBtn) {
+        loginBtn.addEventListener("click", (event) => {
+            const usuarioAtivo = obterUsuarioLogado();
+            if (usuarioAtivo) {
+                event.preventDefault();
+                localStorage.removeItem(STORAGE_USUARIO_ATIVO);
+                localStorage.removeItem(STORAGE_USUARIO_IDENT);
+                atualizarEstadoBotao();
+                atualizarAvisosAuth();
+                atualizarInterfaceArtigos();
+                if (loginFeedback) {
+                    loginFeedback.textContent = "Você saiu da conta.";
+                }
+            }
+        });
+    }
+
+    if (loginForm) {
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const entradaUsuario = document.getElementById("loginUser").value.trim();
+            const senha = document.getElementById("loginPassword").value;
+
+            if (!entradaUsuario || !senha) {
+                if (loginFeedback) {
+                    loginFeedback.textContent = "Preencha usuário/e-mail e senha para continuar.";
+                }
+                return;
+            }
+
+            const identificador = entradaUsuario.toLowerCase();
+            const nomeExibicao = entradaUsuario.includes("@")
+                ? entradaUsuario.split("@")[0]
+                : entradaUsuario;
+
+            const contas = obterContas();
+
+            if (Object.prototype.hasOwnProperty.call(contas, identificador)) {
+                if (contas[identificador].senha !== senha) {
+                    if (loginFeedback) {
+                        loginFeedback.textContent = "Senha incorreta para esta conta.";
+                    }
+                    return;
+                }
+
+                localStorage.setItem(STORAGE_USUARIO_ATIVO, contas[identificador].nomeExibicao);
+                localStorage.setItem(STORAGE_USUARIO_IDENT, identificador);
+                atualizarEstadoBotao();
+                atualizarAvisosAuth();
+                atualizarInterfaceArtigos();
+
+                if (loginFeedback) {
+                    loginFeedback.textContent = `Bem-vindo de volta, ${contas[identificador].nomeExibicao}.`;
+                }
+            } else {
+                contas[identificador] = {
+                    nomeExibicao: nomeExibicao,
+                    senha: senha,
+                    criadoEm: new Date().toISOString()
+                };
+                salvarContas(contas);
+                localStorage.setItem(STORAGE_USUARIO_ATIVO, nomeExibicao);
+                localStorage.setItem(STORAGE_USUARIO_IDENT, identificador);
+                atualizarEstadoBotao();
+                atualizarAvisosAuth();
+                atualizarInterfaceArtigos();
+
+                if (loginFeedback) {
+                    loginFeedback.textContent = `Conta criada para ${nomeExibicao}. Bem-vindo ao acervo!`;
+                }
+            }
+
+            setTimeout(() => {
+                const modalInstance = modalElement && typeof bootstrap !== "undefined"
+                    ? bootstrap.Modal.getInstance(modalElement)
+                    : null;
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+                loginForm.reset();
+            }, 900);
+        });
+    }
 
     // ==================== Sistema de Feedback ====================
-    const STORAGE_FEEDBACKS = "hallownest_feedbacks";
-
     const feedbackForm = document.getElementById("feedbackForm");
     const ratingButtons = document.querySelectorAll(".feedback-rating__btn");
     const ratingInput = document.getElementById("feedbackRating");
@@ -436,7 +981,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const usuarioLogado = localStorage.getItem(STORAGE_USUARIO_ATIVO);
+            const usuarioLogado = obterUsuarioLogado();
             const autor = usuarioLogado || email;
 
             const novoRegistro = {
@@ -475,239 +1020,135 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    renderizarHistoricoFeedback();
-});
+    // ==================== Barra de pesquisa funcional ====================
+    const searchInput = document.getElementById("searchInput");
+    const searchSubmitBtn = document.getElementById("searchSubmitBtn");
+    const searchResultsEl = document.getElementById("searchResults");
 
-// ==================== Navegação entre abas ====================
-const tabLinks = document.querySelectorAll(".sub_nav a[data-tab]");
-const tabPanels = document.querySelectorAll("[data-tab-panel]");
+    function normalizarTexto(texto) {
+        return (texto || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+    }
 
-function ativarAba(nomeAba) {
-    tabLinks.forEach((link) => {
-        link.classList.toggle("active", link.dataset.tab === nomeAba);
-    });
-
-    tabPanels.forEach((panel) => {
-        panel.classList.toggle("d-none", panel.dataset.tabPanel !== nomeAba);
-    });
-}
-
-tabLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-        event.preventDefault();
-        const aba = link.dataset.tab;
-        if (aba) {
-            ativarAba(aba);
+    function navegarParaResultado(item) {
+        if (searchResultsEl) {
+            searchResultsEl.classList.add("d-none");
         }
-    });
-});
 
-// ==================== Sistema de discussões e comentários ====================
-const STORAGE_DISCUSSOES = "hallownest_discussoes";
-const STORAGE_USUARIO_ATIVO = "hallownest_user";
+        if (item.pagina) {
+            const paginaLimpa = item.pagina.replace(/^\.\//, "");
+            if (item.alvo) {
+                localStorage.setItem(
+                    STORAGE_DESTINO_PENDENTE,
+                    JSON.stringify({
+                        alvo: item.alvo,
+                        aba: item.aba || "principal"
+                    })
+                );
+            }
+            const urlFinal = resolverCaminhoParaContextoAtual(paginaLimpa);
+            window.location.href = item.alvo ? `${urlFinal}${item.alvo}` : urlFinal;
+            return;
+        }
 
-const discussionsListEl = document.getElementById("discussionsList");
-const newDiscussionForm = document.getElementById("newDiscussionForm");
-const discussionAuthNotice = document.getElementById("discussionAuthNotice");
-const threadBoxEl = document.getElementById("discussionThreadBox");
-const closeThreadBtn = document.getElementById("closeThreadBtn");
-const commentForm = document.getElementById("commentForm");
-const commentAuthNotice = document.getElementById("commentAuthNotice");
+        if (item.aba) {
+            ativarAba(item.aba);
+        }
 
-let topicoSelecionadoId = null;
-
-function obterUsuarioLogado() {
-    return localStorage.getItem(STORAGE_USUARIO_ATIVO);
-}
-
-function atualizarAvisosAuth() {
-    const usuario = obterUsuarioLogado();
-
-    if (newDiscussionForm && discussionAuthNotice) {
-        const titleInput = document.getElementById("discussionTitle");
-        const bodyInput = document.getElementById("discussionBody");
-        const btnPublicar = newDiscussionForm.querySelector("button[type='submit']");
-
-        if (usuario) {
-            discussionAuthNotice.textContent = `Publicando como ${usuario}.`;
-            if (titleInput) titleInput.disabled = false;
-            if (bodyInput) bodyInput.disabled = false;
-            if (btnPublicar) btnPublicar.disabled = false;
-        } else {
-            discussionAuthNotice.textContent = "Você precisa estar logado para criar um post.";
-            if (titleInput) titleInput.disabled = true;
-            if (bodyInput) bodyInput.disabled = true;
-            if (btnPublicar) btnPublicar.disabled = true;
+        if (item.alvo) {
+            const elemento = document.querySelector(item.alvo);
+            if (elemento) {
+                elemento.scrollIntoView({ behavior: "smooth", block: "center" });
+                elemento.style.outline = "1px solid var(--aqua)";
+                setTimeout(() => {
+                    elemento.style.outline = "";
+                }, 1600);
+            }
         }
     }
 
-    if (commentForm && commentAuthNotice) {
-        const inputTexto = document.getElementById("commentText");
-        const btnComentar = commentForm.querySelector("button[type='submit']");
+    function executarPesquisa(abrirPrimeiro = false) {
+        if (!searchInput || !searchResultsEl) return;
 
-        if (usuario) {
-            commentAuthNotice.textContent = `Comentando como ${usuario}.`;
-            if (inputTexto) inputTexto.disabled = false;
-            if (btnComentar) btnComentar.disabled = false;
-        } else {
-            commentAuthNotice.textContent = "Você precisa estar logado para comentar.";
-            if (inputTexto) inputTexto.disabled = true;
-            if (btnComentar) btnComentar.disabled = true;
+        const termo = normalizarTexto(searchInput.value);
+
+        if (!termo) {
+            searchResultsEl.classList.add("d-none");
+            searchResultsEl.innerHTML = "";
+            return;
         }
-    }
-}
 
-function obterTopicos() {
-    const salvo = localStorage.getItem(STORAGE_DISCUSSOES);
-    return salvo ? JSON.parse(salvo) : [];
-}
-
-function salvarTopicos(topicos) {
-    localStorage.setItem(STORAGE_DISCUSSOES, JSON.stringify(topicos));
-}
-
-function formatarRespostas(quantidade) {
-    return `${quantidade} ${quantidade === 1 ? "resposta" : "respostas"}`;
-}
-
-function renderizarTopicos() {
-    if (!discussionsListEl) return;
-    const topicos = obterTopicos();
-    discussionsListEl.innerHTML = "";
-
-    if (topicos.length === 0) {
-        discussionsListEl.innerHTML = `<p class="discussion-empty">Nenhuma discussão publicada ainda. Crie o primeiro tópico acima.</p>`;
-        return;
-    }
-
-    topicos.forEach((topico) => {
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = `discussion-item${topico.id === topicoSelecionadoId ? " is-selected" : ""}`;
-        item.dataset.topicId = topico.id;
-
-        item.innerHTML = `
-            <span class="discussion-item__diamond" aria-hidden="true">◇</span>
-            <div class="discussion-item__main">
-                <h3>${topico.titulo}</h3>
-                <p>Iniciado por ${topico.autor}</p>
-            </div>
-            <span class="discussion-item__replies">${formatarRespostas(topico.comentarios.length)}</span>
-        `;
-
-        item.addEventListener("click", () => {
-            abrirTopico(topico.id);
+        const resultados = CATALOGO_PESQUISA.filter((item) => {
+            const base = `${item.titulo} ${item.categoria} ${item.resumo}`;
+            return normalizarTexto(base).includes(termo);
         });
 
-        discussionsListEl.appendChild(item);
-    });
-}
+        searchResultsEl.classList.remove("d-none");
+        searchResultsEl.innerHTML = "";
 
-function abrirTopico(topicId) {
-    const topicos = obterTopicos();
-    const topico = topicos.find((t) => t.id === topicId);
-    if (!topico || !threadBoxEl) return;
+        if (resultados.length === 0) {
+            const vazio = document.createElement("div");
+            vazio.className = "search-results__empty";
+            vazio.textContent = `Nenhum registro encontrado para "${searchInput.value.trim()}".`;
+            searchResultsEl.appendChild(vazio);
+            return;
+        }
 
-    topicoSelecionadoId = topicId;
-    renderizarTopicos();
+        if (abrirPrimeiro) {
+            navegarParaResultado(resultados[0]);
+            return;
+        }
 
-    document.getElementById("threadMeta").textContent = `Iniciado por ${topico.autor}`;
-    document.getElementById("threadTitle").textContent = topico.titulo;
-    document.getElementById("threadBody").textContent = topico.mensagem;
-
-    const commentsListEl = document.getElementById("threadCommentsList");
-    commentsListEl.innerHTML = "";
-
-    if (topico.comentarios.length === 0) {
-        commentsListEl.innerHTML = `<p class="discussion-comment__text py-3">Ainda não há comentários neste tópico.</p>`;
-    } else {
-        topico.comentarios.forEach((comentario) => {
-            const div = document.createElement("div");
-            div.className = "discussion-comment";
-            div.innerHTML = `
-                <div class="discussion-comment__author">${comentario.autor}</div>
-                <p class="discussion-comment__text">${comentario.texto}</p>
+        resultados.slice(0, 7).forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "search-result-item";
+            btn.innerHTML = `
+                <div>
+                    <span class="search-result-item__title">${item.titulo}</span>
+                    <span class="search-result-item__desc">${item.resumo}</span>
+                </div>
+                <span class="search-result-item__badge">${item.categoria}</span>
             `;
-            commentsListEl.appendChild(div);
+            btn.addEventListener("click", () => navegarParaResultado(item));
+            searchResultsEl.appendChild(btn);
         });
     }
 
-    atualizarAvisosAuth();
-    threadBoxEl.classList.remove("d-none");
-    threadBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-if (newDiscussionForm) {
-    newDiscussionForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const usuarioLogado = obterUsuarioLogado();
-        if (!usuarioLogado) {
-            atualizarAvisosAuth();
-            return;
-        }
-
-        const titleInput = document.getElementById("discussionTitle");
-        const bodyInput = document.getElementById("discussionBody");
-
-        const titulo = titleInput.value.trim();
-        const mensagem = bodyInput.value.trim();
-        if (!titulo || !mensagem) return;
-
-        const novoTopico = {
-            id: `topico-${Date.now()}`,
-            titulo,
-            autor: usuarioLogado,
-            mensagem,
-            comentarios: []
-        };
-
-        const topicos = obterTopicos();
-        topicos.unshift(novoTopico);
-        salvarTopicos(topicos);
-
-        newDiscussionForm.reset();
-        abrirTopico(novoTopico.id);
-    });
-}
-
-if (commentForm) {
-    commentForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!topicoSelecionadoId) return;
-
-        const usuarioLogado = obterUsuarioLogado();
-        if (!usuarioLogado) {
-            atualizarAvisosAuth();
-            return;
-        }
-
-        const textInput = document.getElementById("commentText");
-        const texto = textInput.value.trim();
-        if (!texto) return;
-
-        const topicos = obterTopicos();
-        const topico = topicos.find((t) => t.id === topicoSelecionadoId);
-        if (!topico) return;
-
-        topico.comentarios.push({
-            autor: usuarioLogado,
-            texto
+    if (searchInput) {
+        searchInput.addEventListener("input", () => executarPesquisa(false));
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                executarPesquisa(true);
+            } else if (event.key === "Escape") {
+                searchResultsEl?.classList.add("d-none");
+            }
         });
+    }
 
-        salvarTopicos(topicos);
-        textInput.value = "";
-        abrirTopico(topico.id);
+    if (searchSubmitBtn) {
+        searchSubmitBtn.addEventListener("click", () => executarPesquisa(true));
+    }
+
+    document.addEventListener("click", (event) => {
+        if (!searchResultsEl || !searchInput) return;
+        const clicouDentro = event.target.closest(".search") || event.target.closest("#searchResults");
+        if (!clicouDentro) {
+            searchResultsEl.classList.add("d-none");
+        }
     });
-}
 
-if (closeThreadBtn && threadBoxEl) {
-    closeThreadBtn.addEventListener("click", () => {
-        topicoSelecionadoId = null;
-        threadBoxEl.classList.add("d-none");
-        renderizarTopicos();
-    });
-}
-
-renderizarTopicos();
-atualizarAvisosAuth();
+    // ==================== Inicialização ====================
+    atualizarEstadoBotao();
+    atualizarBotoesFavorito();
+    renderizarFavoritos();
+    renderizarHistoricoFeedback();
+    renderizarTopicos();
+    atualizarAvisosAuth();
+    atualizarInterfaceArtigos();
+    verificarNavegacaoPendente();
+});
