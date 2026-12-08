@@ -605,6 +605,30 @@ footer small {
   }
 }
 
+@media (max-width: 680px) {
+  .sub_nav {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 54px;
+    gap: 10px 14px;
+    padding: 10px 12px;
+  }
+
+  .sub_nav a {
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
+  .sub_nav a.active::after {
+    bottom: -4px;
+  }
+
+  .sub_nav > span {
+    height: 12px;
+  }
+}
+
 /* ==================== Painel de Resultados da Pesquisa ==================== */
 
 .search-results {
