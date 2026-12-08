@@ -520,9 +520,9 @@ document.addEventListener("DOMContentLoaded", () => {
         artigos.forEach((artigo, indice) => {
             const col = document.createElement("div");
             if (indice === 0) {
-                col.className = "col-12 col-lg-7";
+                col.className = "col-12 col-lg-6";
             } else if (indice === 1) {
-                col.className = "col-12 col-lg-5";
+                col.className = "col-12 col-lg-6";
             } else {
                 col.className = "col-12 col-md-6";
             }
