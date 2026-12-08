@@ -168,6 +168,39 @@ document.addEventListener("DOMContentLoaded", () => {
         return estaEmSubpastaCategoria() ? `../${limpo}` : `./${limpo}`;
     }
 
+    function normalizarCaminhoImagemParaRaiz(caminhoImg) {
+        const limpo = (caminhoImg || "").trim();
+        if (!limpo) return "";
+        if (limpo.startsWith("http") || limpo.startsWith("data:")) {
+            return limpo;
+        }
+        if (limpo.startsWith("../")) {
+            return `./${limpo.slice(3)}`;
+        }
+        if (limpo.startsWith("./")) {
+            return limpo;
+        }
+        return `./${limpo}`;
+    }
+
+    function resolverImagemFavorito(btn) {
+        const imagemExplicita = normalizarCaminhoImagemParaRaiz(btn.dataset.favImage || "");
+        if (imagemExplicita) {
+            return imagemExplicita;
+        }
+
+        const seletorAlvo = btn.dataset.favTarget;
+        const elementoAlvo = seletorAlvo ? document.querySelector(seletorAlvo) : null;
+        const conteiner =
+            elementoAlvo ||
+            btn.closest("article, .feature-card, .charm-card, .ability-card, .region-card, .map-overview, .knight-overview, .col-6, .col-12");
+
+        const imgEl = conteiner ? conteiner.querySelector("img") : null;
+        if (!imgEl) return "";
+
+        return normalizarCaminhoImagemParaRaiz(imgEl.getAttribute("src") || "");
+    }
+
     function atualizarBotoesFavorito() {
         const favoritos = obterFavoritos();
         const idsSalvos = new Set(favoritos.map((item) => item.id));
@@ -258,6 +291,14 @@ document.addEventListener("DOMContentLoaded", () => {
             col.className = "col-12 col-md-6 col-lg-4";
 
             const hrefVisual = resolverCaminhoParaContextoAtual(item.pagina || "index.html") + (item.alvo || "");
+            const caminhoImagem = item.imagem ? resolverCaminhoParaContextoAtual(item.imagem) : "";
+            const mediaHtml = caminhoImagem
+                ? `
+                    <div class="favorite-card__media">
+                        <img src="${caminhoImagem}" alt="${item.titulo}" loading="lazy">
+                    </div>
+                `
+                : "";
 
             col.innerHTML = `
                 <article class="favorite-card h-100">
@@ -268,6 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <span>♥</span> Salvo
                             </button>
                         </div>
+                        ${mediaHtml}
                         <h3 class="favorite-card__title">${item.titulo}</h3>
                         <p class="favorite-card__summary">${item.resumo}</p>
                     </div>
@@ -314,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 titulo: dadosItem.titulo || "Artigo sem título",
                 categoria: dadosItem.categoria || "Arquivo",
                 resumo: dadosItem.resumo || "Registro preservado do acervo de Hallownest.",
+                imagem: normalizarCaminhoImagemParaRaiz(dadosItem.imagem || ""),
                 pagina: paginaDetectada,
                 aba: dadosItem.aba || "principal",
                 alvo: dadosItem.alvo || "",
@@ -333,6 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 titulo: btn.dataset.favTitle,
                 categoria: btn.dataset.favCategory,
                 resumo: btn.dataset.favSummary,
+                imagem: resolverImagemFavorito(btn),
                 pagina: btn.dataset.favPage,
                 aba: btn.dataset.favTab,
                 alvo: btn.dataset.favTarget,
@@ -373,6 +417,20 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("articleReadBadge").textContent = `${artigo.rotulo} • ${artigo.categoria}`;
         document.getElementById("articleReadTitle").textContent = artigo.titulo;
 
+        const mediaBoxEl = document.getElementById("articleReadMedia");
+        const mediaImgEl = document.getElementById("articleReadImage");
+        if (mediaBoxEl && mediaImgEl) {
+            if (artigo.imagem) {
+                mediaImgEl.src = resolverCaminhoParaContextoAtual(artigo.imagem);
+                mediaImgEl.alt = artigo.titulo;
+                mediaBoxEl.classList.remove("d-none");
+            } else {
+                mediaImgEl.src = "";
+                mediaImgEl.alt = "";
+                mediaBoxEl.classList.add("d-none");
+            }
+        }
+
         const bodyEl = document.getElementById("articleReadBody");
         bodyEl.innerHTML = "";
         artigo.conteudo.split(/\n+/).forEach((paragrafo) => {
@@ -396,6 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const idInput = document.getElementById("articleEditId");
         const tagInput = document.getElementById("articleTagInput");
         const catInput = document.getElementById("articleCategoryInput");
+        const imageInput = document.getElementById("articleImageInput");
         const titleInput = document.getElementById("articleTitleInput");
         const summaryInput = document.getElementById("articleSummaryInput");
         const contentInput = document.getElementById("articleContentInput");
@@ -406,6 +465,7 @@ document.addEventListener("DOMContentLoaded", () => {
             idInput.value = artigo.id;
             tagInput.value = artigo.rotulo;
             catInput.value = artigo.categoria;
+            if (imageInput) imageInput.value = artigo.imagem || "";
             titleInput.value = artigo.titulo;
             summaryInput.value = artigo.resumo;
             contentInput.value = artigo.conteudo;
@@ -416,6 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
             idInput.value = "";
             tagInput.value = `Destaque ${totalAtual}`;
             catInput.value = "";
+            if (imageInput) imageInput.value = "";
             titleInput.value = "";
             summaryInput.value = "";
             contentInput.value = "";
@@ -456,10 +517,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const isFav = favoritosIds.has(artigo.id);
             const isLoreStyle = indice % 2 === 1;
+            const imagemArtigo = artigo.imagem ? resolverCaminhoParaContextoAtual(artigo.imagem) : "";
 
             col.innerHTML = `
                 <article id="destaque-${artigo.id}" class="feature-card${isLoreStyle ? " feature-card--lore" : ""} h-100">
                     ${isLoreStyle ? `<span class="feature-card__number" aria-hidden="true">${indice + 1}</span>` : `<div class="feature-card__shade"></div>`}
+                    ${
+                        imagemArtigo
+                            ? `<div class="feature-card__media"><img src="${imagemArtigo}" alt="${artigo.titulo}" loading="lazy"></div>`
+                            : ""
+                    }
                     <div class="feature-card__content">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                             <small>${artigo.rotulo}</small>
@@ -499,6 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     titulo: artigo.titulo,
                     categoria: artigo.categoria,
                     resumo: artigo.resumo,
+                    imagem: artigo.imagem || "",
                     pagina: "index.html",
                     aba: "principal",
                     alvo: `#destaque-${artigo.id}`
@@ -537,6 +605,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const editId = document.getElementById("articleEditId").value.trim();
             const rotulo = document.getElementById("articleTagInput").value.trim();
             const categoria = document.getElementById("articleCategoryInput").value.trim();
+            const imageInput = document.getElementById("articleImageInput");
+            const imagem = imageInput ? normalizarCaminhoImagemParaRaiz(imageInput.value) : "";
             const titulo = document.getElementById("articleTitleInput").value.trim();
             const resumo = document.getElementById("articleSummaryInput").value.trim();
             const conteudo = document.getElementById("articleContentInput").value.trim();
@@ -553,13 +623,14 @@ document.addEventListener("DOMContentLoaded", () => {
             if (editId) {
                 const idx = lista.findIndex((item) => item.id === editId);
                 if (idx >= 0) {
-                    lista[idx] = { ...lista[idx], rotulo, categoria, titulo, resumo, conteudo };
+                    lista[idx] = { ...lista[idx], rotulo, categoria, imagem, titulo, resumo, conteudo };
                 }
             } else {
                 lista.push({
                     id: `artigo-${Date.now()}`,
                     rotulo,
                     categoria,
+                    imagem,
                     titulo,
                     resumo,
                     conteudo
