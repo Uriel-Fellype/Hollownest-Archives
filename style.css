@@ -1090,6 +1090,31 @@ footer small {
   margin-bottom: 24px;
 }
 
+.favorite-card__media {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 190px;
+  margin-bottom: 18px;
+  padding: 8px;
+  border: 1px solid rgba(185, 218, 214, 0.18);
+  border-radius: 2px;
+  background: rgba(2, 10, 14, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.favorite-card__media img {
+  display: block;
+  max-width: 100%;
+  max-height: 170px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .favorite-card__category {
   color: var(--muted);
   font-family: Cinzel, Georgia, serif;
@@ -1514,6 +1539,27 @@ footer small {
   color: var(--gold);
 }
 
+.feature-card__media {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-height: 220px;
+  padding: 18px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.feature-card__media img {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .feature-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1587,6 +1633,25 @@ footer small {
 
 .article-modal .ornamental-rule {
   margin-inline: auto;
+}
+
+.article-modal__media {
+  width: 100%;
+  max-height: 280px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.article-modal__media img {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .article-modal__body {
