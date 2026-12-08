@@ -1,12 +1,12 @@
 /* Importação das fontes temáticas Cinzel (títulos) e Cormorant Garamond (textos) */
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
-/* Paleta de cores e variáveis globais do tema */
+/* Paleta de cores e variáveis globais */
 :root {
   color: #eef5f1;
   background: #03090c;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-synthesis: none;
+  font-synthesis: none; /* Evita que o navegador sintetize negrito/itálico falso */
   --ink: #03090c;
   --deep: #061116;
   --panel: rgba(4, 16, 21, 0.82);
@@ -18,10 +18,12 @@
   --line: rgba(189, 220, 216, 0.22);
 }
 
+/* Faz com que rolagem seja suave ao navegar por links internas */
 html {
   scroll-behavior: smooth;
 }
 
+/* Define altura mínima de tela e evita barra de rolagem horizontal */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -31,10 +33,12 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Remove a margem padrão */
 p {
   margin: 0;
 }
 
+/* Reseta aparência padrão dos botões e define cursor de clique */
 button {
   padding: 0;
   border: 0;
@@ -42,28 +46,33 @@ button {
   cursor: pointer;
 }
 
+/* Define a cor do contorno */
 button,
 a,
 input {
   outline-color: var(--aqua);
 }
 
+/* Remove o destaque cinza padrão ao tocar em links e botões no mobile */
 button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Define a cor de seleção de texto do usuário */
 ::selection {
   color: white;
   background: #17616a;
 }
 
+/* Contêiner raiz */
 .site-shell {
   position: relative;
   min-height: 100vh;
   isolation: isolate;
 }
 
+/* Background do site */
 .background-scene {
   position: fixed;
   z-index: -3;
@@ -75,6 +84,7 @@ a {
   transform: scale(1.02);
 }
 
+/* Camada de vinheta e gradiente para escurecer bordas e aumentar o contraste do texto */
 .background-vignette {
   position: fixed;
   z-index: -2;
@@ -90,6 +100,7 @@ a {
   backdrop-filter: saturate(0.85);
 }
 
+/* Moldura principal que envolve o cabeçalho, abas, conteúdo e rodapé */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -100,15 +111,17 @@ a {
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.44);
 }
 
+/* Elemento decorativo para os dois cantos inferiores da moldura */
 .corner {
   position: absolute;
   z-index: 3;
   width: 70px;
   height: 70px;
-  pointer-events: none;
+  pointer-events: none; /* Impede que o ornamento bloqueie cliques */
   opacity: 0.55;
 }
 
+/* Elemento decorativo */
 .corner::before,
 .corner::after {
   position: absolute;
@@ -130,6 +143,7 @@ a {
   height: 52px;
 }
 
+/* Posicionamento e rotação de cada canto da página */
 .corner--tl { 
   top: 0; 
   left: 0; 
@@ -153,6 +167,7 @@ a {
   transform: rotate(180deg); 
 }
 
+/* Cabeçalho superior translúcido */
 .header {
   position: relative;
   z-index: 20;
@@ -165,6 +180,7 @@ a {
   backdrop-filter: blur(18px);
 }
 
+/* Contêiner do logo */
 .brand {
   display: flex;
   align-items: center;
@@ -184,6 +200,7 @@ a {
   width: auto;
 }
 
+/* Caixa de busca */
 .search {
   position: relative;
   display: flex;
@@ -208,6 +225,7 @@ a {
   fill: none;
 }
 
+/* Campo de texto da pesquisa */
 .search input {
   width: 100%;
   height: 100%;
@@ -223,6 +241,7 @@ a {
   color: #94a6a6;
 }
 
+/* Botão de pesquisar */
 .search button[type="button"] {
   display: inline-flex;
   align-items: center;
@@ -237,6 +256,7 @@ a {
   color: #ffffff;
 }
 
+/* Botão de login / logout */
 .login-btn {
   justify-self: end;
   display: flex;
@@ -264,6 +284,7 @@ a {
   color: var(--gold);
 }
 
+/* Barra secundária de navegação entre abas (Página Principal, Discussões, Favoritos, Feedback) */
 .sub_nav {
   position: relative;
   z-index: 10;
@@ -277,6 +298,7 @@ a {
   backdrop-filter: blur(14px);
 }
 
+/* Links de navegação das abas */
 .sub_nav a {
   position: relative;
   color: #a9b9b8;
@@ -310,6 +332,7 @@ a {
   background: var(--line);
 }
 
+/* Seção principal de boas-vindas */
 .hero {
   display: flex;
   min-height: 540px;
@@ -390,6 +413,7 @@ a {
   text-shadow: 0 2px 10px #000;
 }
 
+/* Seções de artigos em destaque e explorar categorias */
 .featured,
 .explore {
   padding: 80px 58px;
@@ -397,6 +421,7 @@ a {
   background: linear-gradient(180deg, rgba(4, 17, 22, 0.9), rgba(3, 12, 16, 0.96));
 }
 
+/* Cabeçalho de cada seção */
 .section-heading {
   display: flex;
   flex-direction: column;
@@ -460,6 +485,7 @@ a {
   border-bottom: 1px solid;
 }
 
+/* Área de texto e ações do card acima da imagem de fundo */
 .feature-card__content {
   position: relative;
   z-index: 2;
@@ -489,6 +515,7 @@ a {
   line-height: 1.35;
 }
 
+/* Botões dentro do conteúdo do card e animação da seta */
 .feature-card__content button {
   margin-top: 18px;
   color: #d8e7e5;
@@ -515,21 +542,13 @@ a {
     linear-gradient(140deg, #0b2c31, #061217 72%);
 }
 
-.feature-card__number {
-  position: absolute;
-  top: 6px;
-  right: 24px;
-  color: rgba(179, 220, 215, 0.07);
-  font-family: Cinzel, Georgia, serif;
-  font-size: 170px;
-  line-height: 1;
-}
-
+/* Ajuste de fundo da seção de categorias */
 .explore {
   padding-top: 70px;
   background: rgba(2, 10, 13, 0.98);
 }
 
+/* Botões de imagem das categorias */
 .category-grid button.json_btn {
   position: relative;
   overflow: hidden;
@@ -561,6 +580,7 @@ a {
   transform: scale(1.04);
 }
 
+/* Rodapé centralizado */
 footer {
   display: flex;
   min-height: 210px;
@@ -594,6 +614,7 @@ footer small {
   text-transform: uppercase;
 }
 
+/* Ajustes de espaçamento para telas menores */
 @media (max-width: 900px) {
   .header {
     padding-inline: 24px;
@@ -605,6 +626,7 @@ footer small {
   }
 }
 
+/* Ajustes para telas mobile para evitar corte nas abas de navegação */
 @media (max-width: 680px) {
   .sub_nav {
     flex-wrap: wrap;
@@ -631,6 +653,7 @@ footer small {
 
 /* ==================== Painel de Resultados da Pesquisa ==================== */
 
+/* Lista suspensa com resultados filtrados da pesquisa */
 .search-results {
   width: min(640px, 100%);
   max-height: 340px;
@@ -644,6 +667,7 @@ footer small {
   backdrop-filter: blur(8px);
 }
 
+/* Mensagem quando nenhum item corresponde ao termo digitado */
 .search-results__empty {
   padding: 16px 18px;
   color: var(--muted);
@@ -651,6 +675,7 @@ footer small {
   font-style: italic;
 }
 
+/* Mensagem quando nenhum item corresponde ao termo digitado */
 .search-result-item {
   display: flex;
   align-items: center;
@@ -717,6 +742,7 @@ footer small {
   opacity: 1;
 }
 
+/* Caixa do modal de login */
 .modal-content.login-modal {
   position: relative;
   z-index: 1060;
@@ -819,12 +845,14 @@ footer small {
 }
 
 /* ==================== Aba de discussões ==================== */
+
 .discussions-section {
   padding: 72px 58px 90px;
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(3, 12, 16, 0.85), rgba(2, 10, 13, 0.96));
 }
 
+/* Contêineres do formulário de novo post e da discussão aberta */
 .discussion-composer,
 .discussion-thread {
   max-width: 920px;
@@ -871,6 +899,7 @@ footer small {
   outline: none;
 }
 
+/* Botões de publicar/comentar e fechar discussão */
 .discussion-submit-btn,
 .discussion-close-btn {
   padding: 10px 20px;
@@ -900,6 +929,7 @@ footer small {
   border-color: var(--gold);
 }
 
+/* Lista de tópicos de discussão */
 .discussions-list {
   max-width: 920px;
   margin-inline: auto;
@@ -962,6 +992,7 @@ footer small {
   white-space: nowrap;
 }
 
+/* Cabeçalho, corpo e comentários da discussão aberta */
 .discussion-thread__eyebrow {
   color: var(--gold);
   font-size: 13px;
@@ -1023,12 +1054,14 @@ footer small {
 }
 
 /* ==================== Aba de favoritos ==================== */
+
 .favorites-section {
   padding: 72px 58px 90px;
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(3, 12, 16, 0.85), rgba(2, 10, 13, 0.96));
 }
 
+/* Barra superior com contador de favoritos e descrição */
 .favorites-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1077,6 +1110,7 @@ footer small {
   margin-inline: auto;
 }
 
+/* Card individual de item favoritado */
 .favorite-card {
   position: relative;
   display: flex;
@@ -1116,6 +1150,7 @@ footer small {
   margin-bottom: 24px;
 }
 
+/* Contêiner de imagem dentro do card de favorito */
 .favorite-card__media {
   position: relative;
   z-index: 1;
@@ -1229,6 +1264,7 @@ footer small {
   text-align: center;
 }
 
+/* Ajustes mobile para as seções de discussões e favoritos */
 @media (max-width: 680px) {
   .discussions-section,
   .favorites-section {
@@ -1246,6 +1282,7 @@ footer small {
 }
 
 /* ==================== Aba de Feedback ==================== */
+
 .feedback-section {
   padding: 72px 58px 90px;
   border-top: 1px solid var(--line);
@@ -1260,6 +1297,7 @@ footer small {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
+/* Coluna lateral informativa do feedback */
 .feedback-info {
   display: flex;
   flex-direction: column;
@@ -1313,7 +1351,7 @@ footer small {
   font-size: 13px;
 }
 
-/* formulário */
+/* Formulário de envio de feedback */
 .feedback-form {
   display: grid;
   gap: 22px;
@@ -1445,6 +1483,7 @@ footer small {
   transform: translateX(4px);
 }
 
+/* Mensagem de confirmação ou erro após envio */
 .feedback-status {
   min-height: 20px;
   color: var(--aqua);
@@ -1457,7 +1496,7 @@ footer small {
   color: #e4a38f;
 }
 
-/* Lista de feedbacks enviados localmente */
+/* Histórico local de feedbacks enviados na sessão */
 .feedback-history {
   max-width: 1020px;
   margin: 34px auto 0;
@@ -1520,6 +1559,7 @@ footer small {
   font-size: 16px;
 }
 
+/* Reorganiza borda da coluna informativa abaixo de 991px */
 @media (max-width: 991px) {
   .feedback-info {
     border-right: 0;
@@ -1538,8 +1578,9 @@ footer small {
   }
 }
 
-/* ==================== Artigos em Destaque (Leitura e Curadoria ADM) ==================== */
+/* ==================== Artigos em Destaque (Leitura e edição ADM) ==================== */
 
+/* Botão exibido apenas para administradores criarem novos artigos */
 .article-admin-btn {
   display: inline-flex;
   align-items: center;
@@ -1565,6 +1606,7 @@ footer small {
   color: var(--gold);
 }
 
+/* Imagem de capa ocupando todo o fundo do card de artigo */
 .feature-card__media {
   position: absolute;
   inset: 0;
@@ -1577,6 +1619,7 @@ footer small {
   overflow: hidden;
 }
 
+/* Gradiente escuro sobre a imagem para manter o texto legível */
 .feature-card__media::after {
   content: "";
   position: absolute;
@@ -1644,6 +1687,7 @@ footer small {
   background: rgba(120, 38, 32, 0.45);
 }
 
+/* Modal de leitura do artigo */
 .modal-content.article-modal {
   position: relative;
   padding: 42px 44px 38px;
@@ -1704,6 +1748,7 @@ footer small {
   text-align: left;
 }
 
+/* Modal de criação/edição de artigo para administradores */
 .modal-content.article-editor-modal {
   max-width: 680px;
 }
@@ -1732,6 +1777,7 @@ footer small {
   font-style: italic;
 }
 
+/* Reduz o padding interno dos modais de artigo em telas pequenas */
 @media (max-width: 680px) {
   .modal-content.article-modal,
   .modal-content.article-editor-modal {
