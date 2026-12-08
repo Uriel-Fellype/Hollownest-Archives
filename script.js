@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "receptaculo-vazio",
             rotulo: "Destaque I",
             categoria: "Personagens",
+            imagem: "./image/recep_vazio.webp",
             titulo: "O Receptáculo Vazio",
             resumo: "Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.",
             conteudo: "Nascido nas profundezas escuras do Abismo a partir do Vazio moldado pela vontade do Rei Pálido, o Cavaleiro retorna a Hallownest sem voz e sem memória.\n\nAo atravessar ruínas silenciadas e enfrentar antigos guardiões, o pequeno andarilho reúne Alma e relíquias esquecidas para confrontar a origem da Infecção que assola o reino."
@@ -25,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "a-infeccao",
             rotulo: "Destaque II",
             categoria: "História",
+            imagem: "./image/infeccao.webp",
             titulo: "A Infecção",
             resumo: "Os registros da luz esquecida que consumiu as mentes dos insetos do reino.",
             conteudo: "Antes da chegada do Rei Pálido, a Tribo das Mariposas venerava a Radiância, uma entidade primordial ligada ao reino dos sonhos.\n\nEsquecida pelos habitantes de Hallownest, sua luz retornou em forma de uma névoa alaranjada que invade os sonhos dos insetos, roubando-lhes a razão e transformando-os em cascas hostis."
@@ -398,7 +400,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (salvo) {
             try {
                 const parsed = JSON.parse(salvo);
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return parsed.map((item) => {
+                        if (item.id === "receptaculo-vazio" && !item.imagem) {
+                            return { ...item, imagem: "./image/recep_vazio.webp" };
+                        }
+                        if (item.id === "a-infeccao" && !item.imagem) {
+                            return { ...item, imagem: "./image/infeccao.webp" };
+                        }
+                        return item;
+                    });
+                }
             } catch {
                 // Restaura padrão caso o JSON esteja inválido
             }
