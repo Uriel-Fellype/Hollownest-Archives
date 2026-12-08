@@ -294,3 +294,21 @@ body {
     padding-inline: 20px;
   }
 }
+
+/* Espaço reservado para imagens dos itens */
+.item-image-slot {
+  width: 100%;
+  height: 150px;
+  margin-block: 12px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(185, 218, 214, 0.2);
+  border-radius: 2px;
+  background: rgba(2, 10, 14, 0.7);
+}
+
+.item-image-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
