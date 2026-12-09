@@ -1,7 +1,7 @@
-/* Fontes temáticas Cinzel (títulos) e Cormorant Garamond (textos) */
+/* Importação das fontes Cinzel (títulos clássicos) e Cormorant Garamond (leitura) */
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
-/* Variáveis de cores e tipografia */
+/* Variáveis de paleta de cores e tipografia reutilizáveis em toda a página */
 :root {
   color: #eef5f1;
   background: #02080b;
@@ -14,10 +14,16 @@
   --line: rgba(189, 220, 216, 0.16);
 }
 
+/* ==========================================================================
+   ESTRUTURA BASE & CENÁRIO DE FUNDO
+   ========================================================================== */
+
+/* Rolagem suave ao navegar por âncoras (#personagem-...) */
 html {
   scroll-behavior: smooth;
 }
 
+/* Configurações base da página, prevenindo rolagem horizontal indesejada */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -27,12 +33,14 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Cria um contexto de empilhamento isolado para controlar as camadas de fundo */
 .site-shell {
   position: relative;
   min-height: 100vh;
   isolation: isolate;
 }
 
+/* Camada fixa de fundo com imagem temática sobreposta a um gradiente radial */
 .background-scene {
   position: fixed;
   z-index: -3;
@@ -46,6 +54,7 @@ body {
   opacity: 0.62;
 }
 
+/* Sobreposição escura vertical para escurecer as bordas e melhorar o contraste */
 .background-vignette {
   position: fixed;
   z-index: -2;
@@ -53,6 +62,7 @@ body {
   background: linear-gradient(180deg, rgba(2, 10, 14, 0.32) 0%, rgba(2, 11, 15, 0.52) 55%, rgba(2, 8, 11, 0.78) 100%);
 }
 
+/* Contêiner central translúcido limitado a 1240px com margens laterais mínimas de 16px */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -62,7 +72,11 @@ body {
   background: rgba(2, 11, 15, 0.42);
 }
 
-/* Ornamentos nos cantos */
+/* ==========================================================================
+   ORNAMENTOS DA MOLDURA PRINCIPAL
+   ========================================================================== */
+
+/* Base dos cantos decorativos; pointer-events: none evita bloquear cliques */
 .corner {
   position: absolute;
   z-index: 3;
@@ -72,6 +86,7 @@ body {
   opacity: 0.45;
 }
 
+/* Pseudo-elementos que desenham as duas linhas douradas cruzadas de cada canto */
 .corner::before,
 .corner::after {
   position: absolute;
@@ -79,6 +94,7 @@ body {
   background: var(--gold);
 }
 
+/* Linha horizontal do ornamento */
 .corner::before {
   top: 16px;
   left: 0;
@@ -86,6 +102,7 @@ body {
   height: 1px;
 }
 
+/* Linha vertical do ornamento */
 .corner::after {
   top: 0;
   left: 16px;
@@ -93,6 +110,7 @@ body {
   height: 52px;
 }
 
+/* Posicionamento e rotação do mesmo desenho base para os quatro cantos */
 .corner--tl { 
     top: 0; 
     left: 0; 
@@ -116,10 +134,15 @@ body {
     transform: rotate(180deg); 
 }
 
+/* ==========================================================================
+   CABEÇALHO & SEÇÃO HERO
+   ========================================================================== */
+
 .characters-header {
   padding: 24px 48px 0;
 }
 
+/* Links de navegação superior (Voltar / Favoritos) em caixa alta espaçada */
 .back-explore-link {
   display: inline-flex;
   align-items: center;
@@ -136,10 +159,12 @@ body {
   color: #ffffff;
 }
 
+/* Espaçamento interno da área principal de conteúdo */
 .characters-main {
   padding: 44px 48px 96px;
 }
 
+/* Alinhamento centralizado do bloco de apresentação da página */
 .characters-hero {
   display: flex;
   flex-direction: column;
@@ -147,6 +172,7 @@ body {
   margin-bottom: 64px;
 }
 
+/* Subtítulo dourado acima do título principal */
 .characters-eyebrow {
   margin: 0 0 10px;
   color: var(--gold);
@@ -156,6 +182,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Título principal com tamanho fluido (mín. 34px, ideal 4.6vw, máx. 56px) */
 .characters-hero h1 {
   margin: 0;
   color: #f1f6f4;
@@ -166,6 +193,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Linha divisória ornamental com losango central */
 .ornamental-rule {
   display: flex;
   width: min(320px, 75vw);
@@ -175,22 +203,26 @@ body {
   color: var(--gold);
 }
 
+/* Traço esquerdo que surge transparente e ganha cor no centro */
 .ornamental-rule span {
   width: 100%;
   height: 1px;
   background: linear-gradient(90deg, transparent, currentColor);
 }
 
+/* Traço direito invertido que desaparece em direção à borda */
 .ornamental-rule span:last-child {
   background: linear-gradient(90deg, currentColor, transparent);
 }
 
+/* Ícone central rotacionado em 45 graus */
 .ornamental-rule i {
   font-size: 8px;
   font-style: normal;
   transform: rotate(45deg);
 }
 
+/* Texto introdutório abaixo do divisor */
 .characters-intro {
   max-width: 540px;
   margin: 0;
@@ -199,10 +231,15 @@ body {
   line-height: 1.5;
 }
 
+/* ==========================================================================
+   SEÇÃO E CARDS DE PERSONAGENS
+   ========================================================================== */
+
 .character-group {
   margin-bottom: 32px;
 }
 
+/* Cabeçalho da seção com borda inferior sutil */
 .character-group__header {
   display: flex;
   flex-wrap: wrap;
@@ -237,7 +274,7 @@ body {
   font-style: italic;
 }
 
-/* Card de personagem */
+/* Estrutura do card individual com fundo em degradê escuro e transição suave */
 .character-card {
   position: relative;
   display: flex;
@@ -248,11 +285,13 @@ body {
   transition: border-color 180ms ease, transform 180ms ease;
 }
 
+/* Efeito de elevação e destaque ciano ao passar o mouse no card */
 .character-card:hover {
   border-color: rgba(132, 213, 207, 0.42);
   transform: translateY(-3px);
 }
 
+/* Cantoneiras internas decorativas no topo esquerdo e base direita do card */
 .character-card::before,
 .character-card::after {
   position: absolute;
@@ -278,6 +317,7 @@ body {
   border-bottom: 1px solid;
 }
 
+/* Pequeno losango decorativo no canto superior direito do card */
 .character-card__diamond {
   position: absolute;
   top: 12px;
@@ -289,7 +329,7 @@ body {
   pointer-events: none;
 }
 
-/* Área da imagem do personagem */
+/* Contêiner que centraliza a arte do personagem com altura mínima fixa */
 .character-card__media {
   display: flex;
   align-items: center;
@@ -298,6 +338,7 @@ body {
   padding: 28px 20px 14px;
 }
 
+/* Ajuste proporcional da imagem com sombra projetada para dar profundidade */
 .character-card__media img {
   max-width: 100%;
   max-height: 185px;
@@ -307,11 +348,13 @@ body {
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
 }
 
+/* Área inferior do card separada por uma linha divisória */
 .character-card__footer {
   padding: 14px 20px 22px;
   border-top: 1px solid rgba(189, 220, 216, 0.1);
 }
 
+/* Nome do personagem */
 .character-card__name {
   margin: 0;
   color: #eef5f2;
@@ -322,6 +365,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Descrição/biografia do personagem */
 .character-card__bio {
   margin: 0;
   color: #b4c5c4;
@@ -329,6 +373,11 @@ body {
   line-height: 1.45;
 }
 
+/* ==========================================================================
+   BOTÃO DE FAVORITAR & RESPONSIVIDADE
+   ========================================================================== */
+
+/* Estilo base do botão de favoritar */
 .fav-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -346,6 +395,7 @@ body {
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
 }
 
+/* Destaque aplicado no hover ou quando o JavaScript adiciona a classe .is-favorited */
 .fav-toggle-btn:hover,
 .fav-toggle-btn.is-favorited {
   border-color: var(--aqua);
@@ -353,6 +403,7 @@ body {
   background: rgba(132, 213, 207, 0.14);
 }
 
+/* Reduz o espaçamento lateral do cabeçalho e conteúdo em telas menores (mobile) */
 @media (max-width: 680px) {
   .characters-header,
   .characters-main {
