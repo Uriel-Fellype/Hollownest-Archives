@@ -45,7 +45,7 @@ body {
   z-index: -3;
   inset: 0;
   background-color: #261b10;
-  background-image: url("../image/bestiario_bg.jpg"), radial-gradient(circle at 50% 30%, #4b3822 0%, #1c140c 75%);
+  background-image: url("../image/bestiario_bg.webp"), radial-gradient(circle at 50% 30%, #4b3822 0%, #1c140c 75%);
   background-position: center;
   background-size: cover;
   transform: scale(1.02);
