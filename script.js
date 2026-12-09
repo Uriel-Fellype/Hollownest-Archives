@@ -10,8 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const STORAGE_DISCUSSOES = "hallownest_discussoes";
     const STORAGE_ARTIGOS = "hallownest_artigos_destaque";
 
+    // Identificadores que recebem privilégios de administração
     const ADMINS_AUTORIZADOS = ["admin", "adm", "admin@hallownest.org", "adm@hallownest.org"];
 
+    // Artigos exibidos inicialmente quando não há dados guardados em localStorage
     const ARTIGOS_INICIAIS = [
         {
             id: "receptaculo-vazio",
@@ -33,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
+    // Catálogo usado pela barra de pesquisa para navegar para seções, abas ou subpáginas
     const CATALOGO_PESQUISA = [
         // Destaques e categorias na página principal
         { titulo: "O Receptáculo Vazio", categoria: "Destaque", resumo: "Explore as origens do Cavaleiro e sua jornada pelas profundezas esquecidas de Hallownest.", aba: "principal", alvo: "#destaque-receptaculo-vazio" },
@@ -73,10 +76,12 @@ document.addEventListener("DOMContentLoaded", () => {
         { titulo: "Pico de Cristal", categoria: "Mapa", resumo: "Minas cristalinas a nordeste da Encruzilhada.", pagina: "categoria/mapa.html", alvo: "#regiao-pico-cristal" }
     ];
 
+    // Retorna o nome de exibição do utilizador autenticado ou null
     function obterUsuarioLogado() {
         return localStorage.getItem(STORAGE_USUARIO_ATIVO);
     }
 
+    // Verifica se o utilizador atual pertence à lista de administradores ou usa prefixo "adm"
     function usuarioEhAdmin() {
         const nome = (localStorage.getItem(STORAGE_USUARIO_ATIVO) || "").toLowerCase();
         const ident = (localStorage.getItem(STORAGE_USUARIO_IDENT) || "").toLowerCase();
@@ -92,6 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tabLinks = document.querySelectorAll(".sub_nav a[data-tab]");
     const tabPanels = document.querySelectorAll("[data-tab-panel]");
 
+    // Ativa o link correspondente à aba e oculta os demais painéis com d-none
     function ativarAba(nomeAba) {
         tabLinks.forEach((link) => {
             link.classList.toggle("active", link.dataset.tab === nomeAba);
@@ -122,6 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
         personagens: "./categoria/personagens.html"
     };
 
+    // Liga o clique de cada botão de categoria à respetiva página HTML
     Object.entries(rotasCategorias).forEach(([idBotao, destinoHtml]) => {
         const botao = document.getElementById(idBotao);
         if (botao) {
@@ -136,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const favoritesCountEl = document.getElementById("favoritesCount");
     const favToggleButtons = document.querySelectorAll(".fav-toggle-btn");
 
+    // Lê e escreve a lista de favoritos no localStorage
     function obterFavoritos() {
         const salvo = localStorage.getItem(STORAGE_FAVORITOS);
         return salvo ? JSON.parse(salvo) : [];
@@ -149,10 +157,12 @@ document.addEventListener("DOMContentLoaded", () => {
         return String(total).padStart(2, "0");
     }
 
+    // Identifica se a página atual está dentro da subpasta /categoria/
     function estaEmSubpastaCategoria() {
         return window.location.pathname.includes("/categoria/");
     }
 
+    // Devolve o caminho da página atual a partir da raiz do projeto
     function obterPaginaAtualRelativa() {
         const caminho = window.location.pathname;
         if (caminho.includes("/categoria/")) {
@@ -162,6 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return "index.html";
     }
 
+    // Ajusta caminhos conforme a página esteja na raiz ou em /categoria/
     function resolverCaminhoParaContextoAtual(caminhoRaiz) {
         if (!caminhoRaiz || caminhoRaiz.startsWith("#") || caminhoRaiz.startsWith("http")) {
             return caminhoRaiz;
@@ -170,6 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return estaEmSubpastaCategoria() ? `../${limpo}` : `./${limpo}`;
     }
 
+    // Padroniza o caminho de imagem para ser armazenado de forma consistente em relação à raiz
     function normalizarCaminhoImagemParaRaiz(caminhoImg) {
         const limpo = (caminhoImg || "").trim();
         if (!limpo) return "";
@@ -185,6 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `./${limpo}`;
     }
 
+    // Obtém a imagem associada ao botão por data-fav-image ou por uma <img> próxima
     function resolverImagemFavorito(btn) {
         const imagemExplicita = normalizarCaminhoImagemParaRaiz(btn.dataset.favImage || "");
         if (imagemExplicita) {
@@ -203,6 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return normalizarCaminhoImagemParaRaiz(imgEl.getAttribute("src") || "");
     }
 
+    // Sincroniza o estado visual ("Favoritado" / "Favoritar") de todos os botões da página
     function atualizarBotoesFavorito() {
         const favoritos = obterFavoritos();
         const idsSalvos = new Set(favoritos.map((item) => item.id));
@@ -216,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Seleciona a aba necessária e faz scroll suave até ao elemento alvo
     function focalizarElementoAlvo(seletor, aba) {
         if (aba && document.querySelector(`[data-tab-panel="${aba}"]`)) {
             ativarAba(aba);
@@ -231,6 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Executa rolagem/aba pendente após mudar de página
     function verificarNavegacaoPendente() {
         const bruto = localStorage.getItem(STORAGE_DESTINO_PENDENTE);
         if (!bruto) return;
@@ -247,6 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Navega para o item favoritado na mesma página ou redireciona guardando o destino pendente
     function navegarParaItemFavoritado(item) {
         const paginaAtual = obterPaginaAtualRelativa();
         const paginaDestino = (item.pagina || "index.html").replace(/^\.\//, "");
@@ -269,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = alvoSeletor ? `${urlFinal}${alvoSeletor}` : urlFinal;
     }
 
+    // Renderiza o contador e os cartões na aba Favoritos
     function renderizarFavoritos() {
         const favoritos = obterFavoritos();
 
@@ -342,6 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Adiciona ou remove um item da lista de favoritos e atualiza a interface
     function alternarFavorito(dadosItem) {
         const favoritos = obterFavoritos();
         const indiceExistente = favoritos.findIndex((item) => item.id === dadosItem.id);
@@ -395,6 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const articleEditorForm = document.getElementById("articleEditorForm");
     const articleEditorFeedback = document.getElementById("articleEditorFeedback");
 
+    // Recupera os artigos do localStorage ou inicializa com ARTIGOS_INICIAIS
     function obterArtigosDestaque() {
         const salvo = localStorage.getItem(STORAGE_ARTIGOS);
         if (salvo) {
@@ -423,6 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem(STORAGE_ARTIGOS, JSON.stringify(lista));
     }
 
+    // Preenche e exibe o modal de leitura completa do artigo
     function abrirModalLeituraArtigo(artigo) {
         if (!articleReadModalEl || typeof bootstrap === "undefined") return;
 
@@ -454,6 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
         bootstrap.Modal.getOrCreateInstance(articleReadModalEl).show();
     }
 
+    // Abre o modal de criação ou edição de artigo para contas administrativas
     function abrirModalEditorArtigo(artigo = null) {
         if (!usuarioEhAdmin() || !articleEditorModalEl || typeof bootstrap === "undefined") return;
 
@@ -497,6 +519,7 @@ document.addEventListener("DOMContentLoaded", () => {
         bootstrap.Modal.getOrCreateInstance(articleEditorModalEl).show();
     }
 
+    // Remove um artigo do localStorage quando executado por um administrador
     function excluirArtigoDestaque(artigoId) {
         if (!usuarioEhAdmin()) return;
         const lista = obterArtigosDestaque().filter((item) => item.id !== artigoId);
@@ -504,6 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarInterfaceArtigos();
     }
 
+    // Renderiza os cartões de destaque e exibe ferramentas de ADM quando aplicável
     function atualizarInterfaceArtigos() {
         const isAdm = usuarioEhAdmin();
 
@@ -603,6 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
         newArticleBtn.addEventListener("click", () => abrirModalEditorArtigo(null));
     }
 
+    // Guarda alterações ou cria um novo artigo ao submeter o formulário
     if (articleEditorForm) {
         articleEditorForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -671,6 +696,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let topicoSelecionadoId = null;
 
+    // Ativa ou desativa campos de publicação/comentário conforme o estado de login
     function atualizarAvisosAuth() {
         const usuario = obterUsuarioLogado();
 
@@ -721,6 +747,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `${quantidade} ${quantidade === 1 ? "resposta" : "respostas"}`;
     }
 
+    // Renderiza a lista de posts de discussão
     function renderizarTopicos() {
         if (!discussionsListEl) return;
         const topicos = obterTopicos();
@@ -754,6 +781,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Exibe o conteúdo completo e os comentários de um post selecionado
     function abrirTopico(topicId) {
         const topicos = obterTopicos();
         const topico = topicos.find((t) => t.id === topicId);
@@ -788,6 +816,7 @@ document.addEventListener("DOMContentLoaded", () => {
         threadBoxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
+    // Cria um novo post no topo da lista
     if (newDiscussionForm) {
         newDiscussionForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -822,6 +851,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Adiciona um comentário ao post atualmente aberto
     if (commentForm) {
         commentForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -875,6 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem(STORAGE_CONTAS, JSON.stringify(contas));
     }
 
+    // Atualiza o botão superior entre abrir modal de login e sair da conta
     function atualizarEstadoBotao() {
         const usuarioAtivo = obterUsuarioLogado();
         if (!loginBtn) return;
@@ -890,6 +921,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Termina a sessão quando o botão está no modo "(Sair)"
     if (loginBtn) {
         loginBtn.addEventListener("click", (event) => {
             const usuarioAtivo = obterUsuarioLogado();
@@ -907,6 +939,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Autentica uma conta existente ou cria uma nova no localStorage
     if (loginForm) {
         loginForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -993,6 +1026,7 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem(STORAGE_FEEDBACKS, JSON.stringify(lista));
     }
 
+    // Marca visualmente o botão de nota escolhido e guarda no campo oculto
     function selecionarNota(nota) {
         if (ratingInput) {
             ratingInput.value = nota;
@@ -1012,6 +1046,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Renderiza os feedbacks guardados localmente na sessão
     function renderizarHistoricoFeedback() {
         if (!feedbackHistoryWrapper || !feedbackHistoryList) return;
         const lista = obterFeedbacks();
@@ -1039,6 +1074,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Valida e guarda um novo relato de feedback
     if (feedbackForm) {
         feedbackForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -1108,6 +1144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchSubmitBtn = document.getElementById("searchSubmitBtn");
     const searchResultsEl = document.getElementById("searchResults");
 
+    // Normaliza texto para comparação sem diferenciar maiúsculas ou acentos
     function normalizarTexto(texto) {
         return (texto || "")
             .toLowerCase()
@@ -1116,6 +1153,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .trim();
     }
 
+    // Encaminha para outra página ou rola até o elemento na página atual
     function navegarParaResultado(item) {
         if (searchResultsEl) {
             searchResultsEl.classList.add("d-none");
@@ -1153,6 +1191,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Filtra o catálogo conforme o termo digitado e opcionalmente abre o primeiro resultado
     function executarPesquisa(abrirPrimeiro = false) {
         if (!searchInput || !searchResultsEl) return;
 
@@ -1217,6 +1256,7 @@ document.addEventListener("DOMContentLoaded", () => {
         searchSubmitBtn.addEventListener("click", () => executarPesquisa(true));
     }
 
+    // Fecha os resultados ao clicar fora da barra de pesquisa
     document.addEventListener("click", (event) => {
         if (!searchResultsEl || !searchInput) return;
         const clicouDentro = event.target.closest(".search") || event.target.closest("#searchResults");
