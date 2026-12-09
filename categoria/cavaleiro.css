@@ -42,7 +42,7 @@ body {
   inset: 0;
   background-color: #041218;
   background-image:
-    url("../image/background.jpg"),
+    url("../image/background.webp"),
     radial-gradient(circle at 50% 18%, rgba(24, 74, 86, 0.5), #030c10 75%);
   background-position: center 25%;
   background-size: cover;
