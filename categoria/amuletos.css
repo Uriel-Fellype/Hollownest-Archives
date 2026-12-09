@@ -1,6 +1,7 @@
 /* Fontes temáticas Cinzel e Cormorant Garamond */
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
+/* Variáveis globais de cores, tipografia e bordas do tema */
 :root {
   color: #eef5f1;
   background: #02080b;
@@ -13,10 +14,12 @@
   --line: rgba(189, 220, 216, 0.18);
 }
 
+/* Habilita rolagem suave ao navegar por âncoras */
 html {
   scroll-behavior: smooth;
 }
 
+/* Configurações base do corpo da página e prevenção de rolagem horizontal */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -26,12 +29,14 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Contêiner raiz que cria um novo contexto de empilhamento */
 .site-shell {
   position: relative;
   min-height: 100vh;
   isolation: isolate;
 }
 
+/* Imagem e gradiente radial de fundo fixos atrás de todo o conteúdo */
 .background-scene {
   position: fixed;
   z-index: -3;
@@ -45,6 +50,7 @@ body {
   opacity: 0.62;
 }
 
+/* Camada de escurecimento vertical sobre o fundo para melhorar o contraste */
 .background-vignette {
   position: fixed;
   z-index: -2;
@@ -52,6 +58,7 @@ body {
   background: linear-gradient(180deg, rgba(2, 10, 14, 0.32) 0%, rgba(2, 11, 15, 0.52) 55%, rgba(2, 8, 11, 0.78) 100%);
 }
 
+/* Moldura centralizada que delimita a largura máxima e laterais do layout */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -77,6 +84,7 @@ body {
   background: var(--gold);
 }
 
+/* Posicionamento e rotação individual de cada canto */
 .corner::before { top: 16px; left: 0; width: 52px; height: 1px; }
 .corner::after { top: 0; left: 16px; width: 1px; height: 52px; }
 .corner--tl { top: 0; left: 0; }
@@ -84,10 +92,12 @@ body {
 .corner--bl { bottom: 0; left: 0; transform: rotate(-90deg); }
 .corner--br { right: 0; bottom: 0; transform: rotate(180deg); }
 
+/* Espaçamento superior do cabeçalho */
 .page-header {
   padding: 24px 48px 0;
 }
 
+/* Links de navegação no topo da página */
 .nav-pill-link {
   display: inline-flex;
   align-items: center;
@@ -100,14 +110,17 @@ body {
   transition: color 160ms ease;
 }
 
+/* Destaque branco ao passar o mouse sobre os links do topo */
 .nav-pill-link:hover {
   color: #ffffff;
 }
 
+/* Área principal do conteúdo e seu espaçamento interno */
 .page-main {
   padding: 44px 48px 86px;
 }
 
+/* Bloco de cabeçalho da seção */
 .page-hero {
   display: flex;
   flex-direction: column;
@@ -124,6 +137,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Título principal fluido (adapta o tamanho conforme a largura da tela) */
 .page-hero h1 {
   margin: 0;
   color: #f1f6f4;
@@ -168,6 +182,7 @@ body {
 }
 
 /* Cards de Amuletos */
+/* Contêiner de cada amuleto com fundo em gradiente e transição suave */
 .charm-card {
   position: relative;
   padding: 24px 24px 26px;
@@ -176,11 +191,13 @@ body {
   transition: border-color 180ms ease, transform 180ms ease;
 }
 
+/* Efeito de elevação e borda iluminada ao passar o mouse no card */
 .charm-card:hover {
   border-color: rgba(132, 213, 207, 0.45);
   transform: translateY(-2px);
 }
 
+/* Encaixes */
 .charm-card__top {
   display: flex;
   align-items: center;
@@ -205,6 +222,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Nome do amuleto dentro do card */
 .charm-card h2 {
   margin: 0 0 6px;
   color: #f1f6f4;
@@ -215,6 +233,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Origem ou local onde o amuleto é obtido */
 .charm-origin {
   display: block;
   margin-bottom: 12px;
@@ -223,6 +242,7 @@ body {
   font-style: italic;
 }
 
+/* Descrição do efeito do amuleto */
 .charm-card p {
   margin: 0;
   color: #b7c8c7;
@@ -230,6 +250,7 @@ body {
   line-height: 1.5;
 }
 
+/* Botão para adicionar ou remover o item dos favoritos */
 .fav-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -254,6 +275,7 @@ body {
   background: rgba(132, 213, 207, 0.14);
 }
 
+/* Rodapé */
 .page-footer {
   display: flex;
   min-height: 170px;
@@ -288,6 +310,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Ajuste de espaçamento lateral em telas menores */
 @media (max-width: 680px) {
   .page-header,
   .page-main {
@@ -295,7 +318,7 @@ body {
   }
 }
 
-/* Espaço reservado para imagens dos itens */
+/* Contêiner que centraliza e limita a altura da imagem */
 .item-image-slot {
   width: 100%;
   max-width: 100%;
@@ -307,6 +330,7 @@ body {
   justify-content: center;
 }
 
+/* Dimensionamento proporcional da imagem */
 .item-image-slot img,
 .charm-card img {
   display: block;
