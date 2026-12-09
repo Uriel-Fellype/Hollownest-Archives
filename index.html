@@ -26,7 +26,7 @@
             <div class="corner corner--bl"></div>
             <div class="corner corner--br"></div>
 
-            <!-- Cabeçalho -->
+            <!-- Cabeçalho com a logo, barra de pesquisa e botão de login / logout -->
             <header class="header container-fluid">
                 <div class="row align-items-center w-100 mx-0 g-3">
                     <!-- Logo -->
@@ -38,7 +38,7 @@
                         </a>
                     </div>
 
-                    <!-- Barra de pesquisa -->
+                    <!-- Barra de pesquisa e lista suspensa de resultados -->
                     <div id="form" class="col-12 col-md-5 col-lg-6">
                         <div class="search w-100" role="search" aria-label="Pesquisar nos arquivos">
                             <input type="search" id="searchInput" placeholder="Pesquisar..." autocomplete="off">
@@ -76,7 +76,7 @@
 
             <!-- Conteúdo principal -->
             <main>
-                <!-- Aba Página Principal -->
+                <!-- Aba página principal -->
                 <div id="corpo" data-tab-panel="principal">
                     <!-- Painel de boas-vindas -->
                     <section class="hero container-fluid">
@@ -133,6 +133,7 @@
                         </div>
 
                         <div class="category-grid row g-3">
+                            <!-- Leva para cavaleiro.html -->
                             <div class="col-6 col-md-4 d-flex flex-column align-items-center gap-2">
                                 <button type="button" class="json_btn w-100 h-100" id="cavaleiro">
                                     <img src="./image/ocavaleiro_btn.webp" alt="Cavaleiro">
@@ -142,6 +143,7 @@
                                 </button>
                             </div>
 
+                            <!-- Leva para historia.html -->
                             <div class="col-6 col-md-4 d-flex flex-column align-items-center gap-2">
                                 <button type="button" class="json_btn w-100 h-100" id="historia">
                                     <img src="./image/historia_btn.webp" alt="Historia">
@@ -151,6 +153,7 @@
                                 </button>
                             </div>
 
+                            <!-- Leva para mapa.html -->
                             <div class="col-6 col-md-4 d-flex flex-column align-items-center gap-2">
                                 <button type="button" class="json_btn w-100 h-100" id="mapa">
                                     <img src="./image/mapa_btn.webp" alt="Mapa">
@@ -160,6 +163,7 @@
                                 </button>
                             </div>
 
+                            <!-- Leva para amuletos.html -->
                             <div class="col-6 col-md-4 d-flex flex-column align-items-center gap-2">
                                 <button type="button" class="json_btn w-100 h-100" id="amuletos">
                                     <img src="./image/amuletos_btn.webp" alt="Amuletos">
@@ -169,6 +173,7 @@
                                 </button>
                             </div>
 
+                            <!-- Leva para bestiario.html -->
                             <div class="col-6 col-md-4 d-flex flex-column align-items-center gap-2">
                                 <button type="button" class="json_btn w-100 h-100" id="bestiario">
                                     <img src="./image/bestiario_btn.webp" alt="Bestiario">
@@ -178,6 +183,7 @@
                                 </button>
                             </div>
 
+                            <!-- Leva para personagens.html -->
                             <div class="col-6 col-md-4 d-flex flex-column align-items-center gap-2">
                                 <button type="button" class="json_btn w-100 h-100" id="personagens">
                                     <img src="./image/personagens_btn.webp" alt="Personagens">
@@ -200,6 +206,7 @@
                         </div>
                     </div>
 
+                    <!-- Formulário para criar um novo post -->
                     <form id="newDiscussionForm" class="discussion-composer mb-5">
                         <div class="row g-3">
                             <div class="col-12">
@@ -221,8 +228,10 @@
                         </div>
                     </form>
 
+                    <!-- Lista dos posts salvos -->
                     <div id="discussionsList" class="discussions-list"></div>
 
+                    <!-- Painel do post aberto com comentários e formulário de resposta -->
                     <div id="discussionThreadBox" class="discussion-thread d-none mt-5">
                         <div class="discussion-thread__header d-flex justify-content-between align-items-start gap-3">
                             <div>
@@ -259,6 +268,7 @@
                         </div>
                     </div>
 
+                    <!-- Contador total e explicação da coleção -->
                     <div class="favorites-toolbar">
                         <div class="favorites-count-box">
                             <span id="favoritesCount" class="favorites-count-box__number">00</span>
@@ -418,7 +428,7 @@
         </div>
     </div>
 
-    <!-- Modal de leitura completa do artigo (público) -->
+    <!-- Modal de leitura completa do artigo em destaque -->
     <div class="modal fade" id="articleReadModal" tabindex="-1" aria-labelledby="articleReadTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content article-modal">
