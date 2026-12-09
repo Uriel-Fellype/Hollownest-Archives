@@ -17,10 +17,12 @@
   --line: rgba(199, 180, 124, 0.26);
 }
 
+/* Habilita rolagem suave ao navegar por âncoras na página */
 html {
   scroll-behavior: smooth;
 }
 
+/* Configurações base do corpo da página e bloqueio de rolagem horizontal */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -30,6 +32,7 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Contêiner principal que cria contexto de empilhamento isolado */
 .site-shell {
   position: relative;
   min-height: 100vh;
@@ -59,6 +62,7 @@ body {
   backdrop-filter: saturate(1);
 }
 
+/* Moldura centralizada que limita a largura do conteúdo e aplica bordas laterais e sombra */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -134,6 +138,7 @@ body {
   backdrop-filter: blur(14px);
 }
 
+/* Botões de ação do cabeçalho */
 .back-link,
 .login-btn {
   display: inline-flex;
@@ -233,6 +238,7 @@ body {
   line-height: 1.5;
 }
 
+/* Card de cada criatura com fundo translúcido, desfoque e sombra */
 .enemy-card {
   border: 1px solid rgba(199, 180, 124, 0.28);
   border-radius: 2px;
@@ -243,16 +249,19 @@ body {
   transition: border-color 180ms ease, transform 180ms ease;
 }
 
+/* Efeito de elevação e destaque da borda ao passar o mouse sobre o card */
 .enemy-card:hover {
   border-color: rgba(132, 213, 207, 0.5);
   transform: translateY(-2px);
 }
 
+/* Faixa superior do card da criatura */
 .enemy-card__top {
   border-bottom: 1px solid rgba(199, 180, 124, 0.18);
   background: var(--panel-deep);
 }
 
+/* Área de exibição centralizada do retrato da criatura */
 .enemy-portrait {
   display: flex;
   align-items: center;
@@ -263,6 +272,7 @@ body {
   background: radial-gradient(circle at 50% 50%, rgba(199, 180, 124, 0.12), rgba(4, 12, 16, 0.88) 75%);
 }
 
+/* Dimensionamento proporcional da imagem do retrato com sombra projetada */
 .enemy-portrait__img {
   max-width: 100%;
   max-height: 170px;
@@ -272,10 +282,12 @@ body {
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
 }
 
+/* Espaçamento interno do bloco de informações da criatura */
 .enemy-summary {
   padding: 22px 24px;
 }
 
+/* Classificação da criatura */
 .enemy-summary__class {
   display: block;
   color: var(--gold);
@@ -285,6 +297,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Nome da criatura no card */
 .enemy-summary__name {
   margin: 6px 0 8px;
   color: #f2f7f5;
@@ -294,23 +307,27 @@ body {
   letter-spacing: 0.05em;
 }
 
+/* Informação de habitat da criatura */
 .enemy-summary__location {
   margin: 0 0 16px;
   color: var(--muted);
   font-size: 16px;
 }
 
+/* Destaque para o rótulo "Habitat:" */
 .enemy-summary__location strong {
   color: var(--mist);
   font-weight: 600;
 }
 
+/* Grade de 3 colunas para os atributos (Vida, Dano e Geo) */
 .enemy-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
+/* Caixas individuais de cada atributo */
 .enemy-stats li {
   padding: 8px 10px;
   border: 1px solid rgba(199, 180, 124, 0.2);
@@ -319,6 +336,7 @@ body {
   text-align: center;
 }
 
+/* Rótulo do atributo (Vida, Dano, Geo) */
 .enemy-stats span {
   display: block;
   color: var(--muted);
@@ -337,12 +355,14 @@ body {
   font-weight: 600;
 }
 
+/* Área de anotações e imagens do diário */
 .enemy-details {
   display: grid;
   gap: 18px;
   padding: 22px 24px 26px;
 }
 
+/* Bloco centralizado que agrupa ilustrações e textos descritivos do Caçador */
 .enemy-detail-block {
   display: flex;
   flex-direction: column;
@@ -350,6 +370,7 @@ body {
   text-align: center;
 }
 
+/* Imagens internas dentro do bloco */
 .enemy-detail-block img {
   display: block;
   max-width: 100%;
@@ -357,11 +378,13 @@ body {
   margin-inline: auto;
 }
 
+/* Limite de largura de leitura e margem superior dos parágrafos de anotação */
 .enemy-detail-block p {
   max-width: 65ch;
   margin-top: 12px;
 }
 
+/* Espaçamento extra quando há alternância direta entre imagem e parágrafo */
 .enemy-detail-block img + p,
 .enemy-detail-block p + img {
   margin-top: 14px;
@@ -391,6 +414,7 @@ body {
   background: rgba(132, 213, 207, 0.14);
 }
 
+/* Rodapé */
 .bestiary-footer {
   display: flex;
   min-height: 170px;
@@ -425,6 +449,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Ajustes de espaçamento e borda do retrato em telas até 768px */
 @media (max-width: 768px) {
   .bestiary-header,
   .bestiary-main {
