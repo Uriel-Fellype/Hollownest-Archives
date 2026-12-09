@@ -1,6 +1,7 @@
 /* Fontes temáticas Cinzel e Cormorant Garamond */
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
+/* Variáveis globais de cores e tipografia do tema */
 :root {
   color: #eef5f1;
   background: #02080b;
@@ -13,10 +14,12 @@
   --line: rgba(189, 220, 216, 0.18);
 }
 
+/* Habilita rolagem suave ao navegar por âncoras */
 html {
   scroll-behavior: smooth;
 }
 
+/* Configurações base do corpo e bloqueio de rolagem horizontal */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -46,6 +49,7 @@ body {
   opacity: 0.62;
 }
 
+/* Camada de escurecimento vertical (vinheta) sobre o fundo para melhorar o contraste */
 .background-vignette {
   position: fixed;
   z-index: -2;
@@ -53,6 +57,7 @@ body {
   background: linear-gradient(180deg, rgba(2, 10, 14, 0.32) 0%, rgba(2, 11, 15, 0.52) 55%, rgba(2, 8, 11, 0.78) 100%);
 }
 
+/* Moldura centralizada que delimita a largura máxima e as bordas laterais da página */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -62,7 +67,6 @@ body {
   background: rgba(2, 11, 15, 0.42);
 }
 
-/* Ornamentos dos cantos */
 .corner {
   position: absolute;
   z-index: 3;
@@ -79,6 +83,7 @@ body {
   background: var(--gold);
 }
 
+/* Posicionamento e rotação individual de cada canto da moldura */
 .corner::before { top: 16px; left: 0; width: 52px; height: 1px; }
 .corner::after { top: 0; left: 16px; width: 1px; height: 52px; }
 .corner--tl { top: 0; left: 0; }
@@ -91,6 +96,7 @@ body {
   padding: 24px 48px 0;
 }
 
+/* Links de navegação no topo da página */
 .nav-pill-link {
   display: inline-flex;
   align-items: center;
@@ -103,6 +109,7 @@ body {
   transition: color 160ms ease;
 }
 
+/* Realce branco ao passar o mouse sobre os links do cabeçalho */
 .nav-pill-link:hover {
   color: #ffffff;
 }
@@ -177,6 +184,7 @@ body {
   background: linear-gradient(180deg, rgba(6, 22, 28, 0.78), rgba(3, 12, 16, 0.92));
 }
 
+/* Contêiner centralizado do retrato principal do Cavaleiro */
 .knight-portrait {
   display: flex;
   align-items: center;
@@ -187,6 +195,7 @@ body {
   background: radial-gradient(circle at 50% 45%, rgba(132, 213, 207, 0.12), rgba(2, 10, 14, 0.85) 75%);
 }
 
+/* Dimensionamento proporcional da imagem do Cavaleiro com sombra projetada */
 .knight-portrait img {
   max-width: 100%;
   max-height: 230px;
@@ -196,6 +205,7 @@ body {
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.75));
 }
 
+/* Espaçamento interno do resumo e dos atributos da ficha */
 .knight-summary {
   padding: 32px 36px;
 }
@@ -218,6 +228,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Descrição geral do Cavaleiro na ficha */
 .knight-summary p {
   margin: 0;
   color: #c0d0ce;
@@ -225,6 +236,7 @@ body {
   line-height: 1.55;
 }
 
+/* Caixa individual para cada atributo */
 .stat-box {
   padding: 12px 14px;
   border: 1px solid rgba(185, 218, 214, 0.16);
@@ -267,6 +279,7 @@ body {
   letter-spacing: 0.14em;
 }
 
+/* Título da seção de habilidades e relíquias */
 .section-header h2 {
   margin: 0;
   color: #eef5f2;
@@ -285,11 +298,13 @@ body {
   transition: border-color 180ms ease, transform 180ms ease;
 }
 
+/* Efeito de elevação e destaque da borda ao passar o mouse sobre o card de habilidade */
 .ability-card:hover {
   border-color: rgba(132, 213, 207, 0.44);
   transform: translateY(-2px);
 }
 
+/* Categoria da habilidade */
 .ability-type {
   color: var(--gold);
   font-family: Cinzel, Georgia, serif;
@@ -298,6 +313,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Nome da habilidade ou relíquia */
 .ability-card h3 {
   margin: 4px 0 10px;
   color: #eef5f2;
@@ -308,6 +324,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Descrição da habilidade ou relíquia */
 .ability-card p {
   margin: 0;
   color: #b7c8c7;
@@ -315,7 +332,6 @@ body {
   line-height: 1.5;
 }
 
-/* Botão de favoritar */
 .fav-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -375,6 +391,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Ajuste da borda do retrato em telas até 991px */
 @media (max-width: 991px) {
   .knight-portrait {
     border-right: 0;
@@ -382,6 +399,7 @@ body {
   }
 }
 
+/* Ajuste de espaçamento lateral e interno em telas até 680px */
 @media (max-width: 680px) {
   .page-header,
   .page-main {
@@ -405,6 +423,7 @@ body {
   justify-content: center;
 }
 
+/* Dimensionamento proporcional das imagens dos itens e cards de habilidade */
 .item-image-slot img,
 .ability-card img {
   display: block;
