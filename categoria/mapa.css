@@ -1,6 +1,7 @@
 /* Fontes temáticas Cinzel e Cormorant Garamond */
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
+/* Variáveis globais de cores e tipografia do tema */
 :root {
   color: #eef5f1;
   background: #02080b;
@@ -13,10 +14,12 @@
   --line: rgba(189, 220, 216, 0.18);
 }
 
+/* Habilita rolagem suave ao navegar por âncoras */
 html {
   scroll-behavior: smooth;
 }
 
+/* Configurações base do corpo e bloqueio de rolagem horizontal */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -26,25 +29,28 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+/* Contêiner externo que cria um novo contexto de empilhamento isolado */
 .site-shell {
   position: relative;
   min-height: 100vh;
   isolation: isolate;
 }
 
+/* Imagem e gradiente radial de fundo fixos atrás de todo o conteúdo */
 .background-scene {
   position: fixed;
   z-index: -3;
   inset: 0;
   background-color: #041218;
   background-image:
-    url("../image/background.jpg"),
+    url("../image/background.webp"),
     radial-gradient(circle at 50% 18%, rgba(24, 74, 86, 0.5), #030c10 75%);
   background-position: center 25%;
   background-size: cover;
   opacity: 0.62;
 }
 
+/* Camada de escurecimento vertical sobre o fundo para melhorar o contraste */
 .background-vignette {
   position: fixed;
   z-index: -2;
@@ -52,6 +58,7 @@ body {
   background: linear-gradient(180deg, rgba(2, 10, 14, 0.32) 0%, rgba(2, 11, 15, 0.52) 55%, rgba(2, 8, 11, 0.78) 100%);
 }
 
+/* Moldura centralizada que delimita a largura máxima e as bordas laterais da página */
 .page-frame {
   position: relative;
   width: min(100% - 32px, 1240px);
@@ -77,6 +84,7 @@ body {
   background: var(--gold);
 }
 
+/* Posicionamento e rotação individual de cada canto da moldura */
 .corner::before { top: 16px; left: 0; width: 52px; height: 1px; }
 .corner::after { top: 0; left: 16px; width: 1px; height: 52px; }
 .corner--tl { top: 0; left: 0; }
@@ -88,6 +96,7 @@ body {
   padding: 24px 48px 0;
 }
 
+/* Links de navegação no topo da página */
 .nav-pill-link {
   display: inline-flex;
   align-items: center;
@@ -100,10 +109,12 @@ body {
   transition: color 160ms ease;
 }
 
+/* Realce branco ao passar o mouse sobre os links do cabeçalho */
 .nav-pill-link:hover {
   color: #ffffff;
 }
 
+/* Área principal do conteúdo e seu espaçamento interno */
 .page-main {
   padding: 44px 48px 86px;
 }
@@ -167,7 +178,7 @@ body {
   line-height: 1.5;
 }
 
-/* Cartão do Mapa Geral */
+/* Contêiner em destaque para a visualização completa do mapa */
 .map-overview {
   border: 1px solid rgba(185, 218, 214, 0.2);
   background: linear-gradient(180deg, rgba(6, 22, 28, 0.78), rgba(3, 12, 16, 0.94));
@@ -196,6 +207,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Área central que emoldura e ilumina a imagem do mapa geral */
 .map-canvas {
   display: flex;
   align-items: center;
@@ -205,6 +217,7 @@ body {
   background: radial-gradient(circle at 50% 50%, rgba(132, 213, 207, 0.08), rgba(2, 8, 11, 0.88) 80%);
 }
 
+/* Dimensionamento proporcional da imagem do mapa geral */
 .map-canvas__img {
   max-width: 100%;
   max-height: 460px;
@@ -213,7 +226,6 @@ body {
   object-fit: contain;
 }
 
-/* Cabeçalho de seção */
 .section-header {
   display: flex;
   align-items: baseline;
@@ -302,6 +314,7 @@ body {
   background: rgba(132, 213, 207, 0.14);
 }
 
+/* Rodapé */
 .page-footer {
   display: flex;
   min-height: 170px;
@@ -336,6 +349,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Ajuste de espaçamento lateral em telas até 680px */
 @media (max-width: 680px) {
   .page-header,
   .page-main {
@@ -355,6 +369,7 @@ body {
   justify-content: center;
 }
 
+/* Dimensionamento proporcional das imagens dos itens e cards de região */
 .item-image-slot img,
 .region-card img {
   display: block;
